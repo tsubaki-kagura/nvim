@@ -34,4 +34,18 @@ function M.toggle_textwrap(force_prose)
   end
 end
 
+M.ui2_ft = {
+  pager = true,
+  dialog = true,
+  cmd = true,
+  msg = true,
+}
+
+M.plugin_ft = {
+  ['nvim-pack'] = true,
+  minifiles = true,
+  ['minifiles-help'] = true,
+  buffer_manager = true,
+}
+
 return M

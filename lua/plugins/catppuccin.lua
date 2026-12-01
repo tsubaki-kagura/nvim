@@ -14,6 +14,8 @@ require('catppuccin').setup({
     mocha = function(colors)
       return {
         TinyCmdlineNormal = { bg = colors.mantle },
+        SearchPrefix = { fg = colors.rosewater },
+        MessageNormal = { bg = colors.mantle },
         BlinkIndent = { fg = colors.surface1 },
         BlinkIndentLavender = { fg = colors.lavender },
         BlinkPairsText = { fg = colors.text },
@@ -35,11 +37,10 @@ require('catppuccin').setup({
         },
         BufferManagerModified = { fg = colors.sky },
         BufferManagerTitle = { fg = colors.subtext0 },
-        MessageNormal = { bg = colors.mantle },
-        SearchPrefix = { fg = colors.rosewater },
       }
     end,
   },
+  auto_integrations = false,
   integrations = {
     lualine = {
       mocha = function(colors)
@@ -64,6 +65,10 @@ require('catppuccin').setup({
         })
       end,
     },
+    blink_indent = true,
+    blink_pairs = true,
+    mini = { enabled = true },
+    fzf = true
   },
 })
 

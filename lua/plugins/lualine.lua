@@ -1,6 +1,3 @@
-vim.opt.showmode = false
-vim.opt.showtabline = 0
-
 local mini_icons = require('mini.icons')
 local lualine = require('lualine')
 local utils = require('utils')
@@ -8,22 +5,23 @@ local utils = require('utils')
 local git_branch = require('lualine.components.branch.git_branch')
 local mocha_colors = require('catppuccin.palettes').get_palette('mocha')
 
+vim.o.showmode = false
+vim.o.showtabline = 0
+
 mini_icons.setup({ style = 'glyph' })
 mini_icons.mock_nvim_web_devicons()
 
 local register = ''
 utils.create_autocmd({ 'RecordingEnter', 'RecordingLeave' }, {
-  callback = function(event)
-    vim.schedule(function()
-      if event.event == 'RecordingEnter' and register == '' then
-        register = vim.fn.reg_recording()
-        lualine.refresh()
-      elseif event.event == 'RecordingLeave' and register ~= '' then
-        register = ''
-        lualine.refresh()
-      end
-    end)
-  end,
+  callback = vim.schedule_wrap(function(event)
+    if event.event == 'RecordingEnter' and register == '' then
+      register = vim.fn.reg_recording()
+      lualine.refresh()
+    elseif event.event == 'RecordingLeave' and register ~= '' then
+      register = ''
+      lualine.refresh()
+    end
+  end),
 })
 
 local pending_key = ''
@@ -45,16 +43,25 @@ vim.on_key(function(_, typed)
 end)
 
 utils.create_autocmd('MarkSet', {
-  callback = function(event)
-    local buf, line, col = event.buf, event.data.line, event.data.col
-    local name = event.data.name
+  callback = vim.schedule_wrap(function(event)
+    local line, name = event.data.line, event.data.name
+    local chunk = {{ ' mark ', 'DiagnosticVirtualTextInfo' }}
     if line == 0 then
-      return vim.notify(('标记 %s 已删除'):format(name))
+      vim.api.nvim_echo({
+        { ' mark ', 'DiagnosticVirtualTextInfo' },
+        { (' %s '):format(name), 'DiagnosticOk' },
+        { 'is no longer set' },
+      }, false, {})
+    else
+      local text = vim.api.nvim_buf_get_lines(event.buf, line - 1, line, false)[1] or ''
+      local col = vim.fn.charidx(text, event.data.col) + 1
+      vim.api.nvim_echo({
+        { ' mark ', 'DiagnosticVirtualTextInfo' },
+        { (' %s '):format(name), 'DiagnosticOk' },
+        { ('set at line %d, column %d'):format(line, col) },
+      }, false, {})
     end
-    local text = vim.api.nvim_buf_get_lines(buf, line - 1, line, false)[1] or ''
-    local char_col = vim.fn.charidx(text, col) + 1
-    vim.notify(('标记 %s 已创建, 位于 (%d, %d)'):format(name, line, char_col))
-  end,
+  end),
 })
 
 local find_git_dir = git_branch.find_git_dir
@@ -138,11 +145,13 @@ local exception_components = {
   ),
 }
 
+local ignore_ft = vim.tbl_keys(vim.tbl_extend('force', utils.ui2_ft, utils.plugin_ft))
+
 lualine.setup({
   options = {
     theme = 'catppuccin-nvim',
     component_separators = { left = '' },
-    ignore_focus = { 'minifiles', 'minifiles-help', 'buffer_manager', 'pager' },
+    ignore_focus = ignore_ft,
   },
   sections = { -- 聚焦时的状态栏组件
     lualine_a = {

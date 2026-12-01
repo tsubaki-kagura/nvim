@@ -12,11 +12,11 @@ local gh = function(repo)
 end
 
 vim.pack.add({
-  gh('rachartier/tiny-cmdline.nvim'),
   {
     src = gh('catppuccin/nvim'),
     name = 'catppuccin',
   },
+  gh('rachartier/tiny-cmdline.nvim'),
   gh('nvim-mini/mini.icons'),
   gh('nvim-lualine/lualine.nvim'),
   gh('saghen/blink.indent'),
@@ -28,7 +28,12 @@ vim.pack.add({
   gh('nvim-mini/mini.files'),
   gh('nvim-lua/plenary.nvim'),
   gh('j-morano/buffer_manager.nvim'),
+  gh('nvim-treesitter/nvim-treesitter'),
 })
 
-require('plugins.appearance')
-require('plugins.tools')
+require('plugins.catppuccin')
+require('plugins.cmdline')
+require('plugins.lualine')
+require('plugins.blink')
+require('plugins.explorer')
+require('plugins.treesitter')

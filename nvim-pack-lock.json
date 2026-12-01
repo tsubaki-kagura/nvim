@@ -5,7 +5,7 @@
       "src": "https://github.com/saghen/blink.indent.git"
     },
     "blink.lib": {
-      "rev": "eabea524ffcb01be38878d019593718449eea3d3",
+      "rev": "2eecd5101b30711fe7949a29730c961c265e36f8",
       "src": "https://github.com/tsubaki-kagura/blink.lib.git"
     },
     "blink.pairs": {
@@ -26,12 +26,16 @@
       "src": "https://github.com/nvim-lualine/lualine.nvim.git"
     },
     "mini.files": {
-      "rev": "9898bee3b9004a3adf1b0c1b6ba984eae87082c2",
+      "rev": "bf671396edd8b462c98044376582bb3a2ce79a80",
       "src": "https://github.com/nvim-mini/mini.files.git"
     },
     "mini.icons": {
       "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
       "src": "https://github.com/nvim-mini/mini.icons.git"
+    },
+    "nvim-treesitter": {
+      "rev": "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter.git"
     },
     "plenary.nvim": {
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",

@@ -1,45 +1,6 @@
-local blink_pairs = require('blink.pairs')
 local mini_files = require('mini.files')
+local buffer_manager = require('buffer_manager')
 local utils = require('utils')
-
-local blink_pairs_setup = function()
-  blink_pairs.setup({
-    mappings = {
-      wrap = {
-        ['<c-f>'] = 'motion',
-        ['<c-b>'] = 'motion_reverse',
-        ['<c-s-b>'] = false,
-      },
-    },
-    highlights = {
-      groups = {
-        'BlinkPairsText',
-        'BlinkPairsLavender',
-        'BlinkPairsBlue',
-        'BlinkPairsSapphire',
-        'BlinkPairsSky',
-        'BlinkPairsTeal',
-        'BlinkPairsGreen',
-      },
-      unmatched_group = 'BlinkPairsUnmatched',
-      matchparen = {
-        include_surrounding = true,
-        group = 'BlinkPairsMatchParen',
-      },
-    },
-  })
-end
-
-if blink_pairs.library_available() then
-  blink_pairs_setup()
-else
-  blink_pairs.download()
-    :timeout(10000)
-    :on_resolve(vim.schedule_wrap(blink_pairs_setup))
-    :on_reject(vim.schedule_wrap(function(err)
-      vim.notify(vim.inspect(err), vim.log.levels.ERROR)
-    end))
-end
 
 local hide_dotfiles = true
 local hidden_filter = function(entry)
@@ -95,9 +56,9 @@ end
 local open_file_in_new_window = function()
   local entry = mini_files.get_fs_entry()
   if entry == nil then
-    return vim.notify('请先保存该条目', vim.log.levels.WARN)
+    vim.notify('请先保存该条目', vim.log.levels.WARN)
   elseif entry.fs_type ~= 'file' then
-    return vim.notify('仅支持在新窗口中打开文件', vim.log.levels.WARN)
+    vim.notify('仅支持在新窗口中打开文件', vim.log.levels.WARN)
   else
     local target, new_win = mini_files.get_explorer_state().target_window
     if target == nil then return end
@@ -126,7 +87,7 @@ utils.create_autocmd('User', {
   end,
 })
 
-require('buffer_manager').setup({
+buffer_manager.setup({
   select_menu_item_commands = {
     edit = { key = 'l', command = 'edit' },
     split_edit = { key = 'L', command = 'vertical split' },
@@ -149,3 +110,10 @@ popup.create = function(what, opts)
 end
 
 utils.keymap('n', '<leader><space>', bmui.toggle_quick_menu)
+
+utils.create_autocmd('FileType', {
+  pattern = 'checkhealth',
+  callback = function(event)
+    vim.bo[event.buf].bufhidden = 'wipe'
+  end,
+})
