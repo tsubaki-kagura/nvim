@@ -95,6 +95,7 @@ local common_components = {
     'encoding',
     icon = '',
     color = { fg = mocha_colors.teal },
+    padding = { left = 1, right = 0 },
     fmt = function(str)
       return str:upper()
     end,
@@ -103,7 +104,6 @@ local common_components = {
     'filename',
     path = 1,
     shorting_target = 64,
-    padding = { left = 0 },
     symbols = {
       modified = '󰷬',
       readonly = '󰷧',

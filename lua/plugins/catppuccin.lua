@@ -36,7 +36,7 @@ require('catppuccin').setup({
           bg = colors.mantle,
         },
         BufferManagerModified = { fg = colors.sky },
-        BufferManagerTitle = { fg = colors.subtext0 },
+        PopupFloatTitle = { fg = colors.subtext0 },
       }
     end,
   },

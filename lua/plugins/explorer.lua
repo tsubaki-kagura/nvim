@@ -104,7 +104,7 @@ local popup = require('plenary.popup')
 local popup_create = popup.create
 popup.create = function(what, opts)
   if opts and opts.title then
-    opts = vim.tbl_extend('force', opts, { titlehighlight = 'BufferManagerTitle' })
+    opts = vim.tbl_extend('force', opts, { titlehighlight = 'PopupFloatTitle' })
   end
   return popup_create(what, opts)
 end
@@ -115,5 +115,6 @@ utils.create_autocmd('FileType', {
   pattern = 'checkhealth',
   callback = function(event)
     vim.bo[event.buf].bufhidden = 'wipe'
+    vim.wo.colorcolumn = ''
   end,
 })

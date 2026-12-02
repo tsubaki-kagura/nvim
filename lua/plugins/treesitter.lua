@@ -1,6 +1,20 @@
 local treesitter = require('nvim-treesitter')
 local utils = require('utils')
 
+local dependencies = { 'tree-sitter', vim.fn.has('win64') == 1 and 'cl' or 'cc' }
+local template = '[nvim-treesitter/check/%s]: Missing required dependency %s'
+for _, dependency in pairs(dependencies) do
+  if vim.fn.executable(dependency) == 0 then
+    return vim.api.nvim_echo({
+      { template:format(dependency, dependency), 'WarningMsg' },
+    }, true, {})
+  end
+end
+
+vim.filetype.add({
+  filename = { ['.pwsh_history'] = 'ps1' },
+})
+
 local disable_treesitter_ft = vim.tbl_extend('force', utils.ui2_ft, utils.plugin_ft)
 
 local enable_treesitter = function(buf, lang)

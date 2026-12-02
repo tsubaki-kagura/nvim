@@ -1,7 +1,7 @@
 local ui2 = require('vim._core.ui2')
 local cmdline = require('tiny-cmdline')
-local ui2_cmdline = require('vim._core.ui2.cmdline')
 local ui2_messages = require('vim._core.ui2.messages')
+local ui2_cmdline = require('vim._core.ui2.cmdline')
 local utils = require('utils')
 
 vim.o.cmdheight = 0
@@ -12,6 +12,7 @@ ui2.enable({
     targets = {
       emsg = 'pager',
       echoerr = 'pager',
+      lua_print = 'pager',
       lua_error = 'pager',
       rpc_error = 'pager',
       list_cmd = 'pager',
@@ -56,18 +57,9 @@ vim.api.nvim_win_set_config = function(win, config)
   return nvim_win_set_config(win, config)
 end
 
-local cmdline_show = ui2_cmdline.cmdline_show
 local show_msg = ui2_messages.show_msg
 local set_pos = ui2_messages.set_pos
-
-ui2_cmdline.cmdline_show = function(content, pos, firstc, prompt, indent, level, hl_id)
-  if firstc == '/' or firstc == '?' then
-    firstc = firstc == '/' and 'Forward (󱞣):' or 'Backward (󱞿):'
-    hl_id = vim.api.nvim_get_hl_id_by_name('SearchPrefix')
-    indent = 1
-  end
-  return cmdline_show(content, pos, firstc, prompt, indent, level, hl_id)
-end
+local cmdline_show = ui2_cmdline.cmdline_show
 
 local refit_msg = function()
   if vim.api.nvim_win_is_valid(ui2.wins.msg) then
@@ -99,8 +91,17 @@ ui2_messages.set_pos = function(tgt, ...)
   return ret
 end
 
+ui2_cmdline.cmdline_show = function(content, pos, firstc, prompt, indent, level, hl_id)
+  if firstc == '/' or firstc == '?' then
+    firstc = firstc == '/' and 'Forward (󱞣):' or 'Backward (󱞿):'
+    hl_id = vim.api.nvim_get_hl_id_by_name('SearchPrefix')
+    indent = 1
+  end
+  return cmdline_show(content, pos, firstc, prompt, indent, level, hl_id)
+end
+
 utils.create_autocmd('FileType', {
-  pattern = { 'pager', 'dialog' },
+  pattern = { 'pager', 'dialog', 'msg' },
   callback = function()
     vim.wo.winhighlight = 'Normal:MessageNormal'
     utils.toggle_textwrap(true)
