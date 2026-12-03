@@ -29,6 +29,7 @@ vim.pack.add({
   gh('nvim-lua/plenary.nvim'),
   gh('j-morano/buffer_manager.nvim'),
   gh('nvim-treesitter/nvim-treesitter'),
+  gh('ibhagwan/fzf-lua'),
 })
 
 require('plugins.catppuccin')
@@ -37,3 +38,4 @@ require('plugins.lualine')
 require('plugins.blink')
 require('plugins.explorer')
 require('plugins.treesitter')
+require('plugins.fzf')

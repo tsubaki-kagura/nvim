@@ -53,22 +53,28 @@ local toggle_hidden = function()
   })
 end
 
-local open_file_in_new_window = function()
-  local entry = mini_files.get_fs_entry()
-  if entry == nil then
-    vim.notify('请先保存该条目', vim.log.levels.WARN)
-  elseif entry.fs_type ~= 'file' then
-    vim.notify('仅支持在新窗口中打开文件', vim.log.levels.WARN)
-  else
-    local target, new_win = mini_files.get_explorer_state().target_window
-    if target == nil then return end
-    vim.api.nvim_win_call(target, function()
-      vim.cmd('vertical split')
-      new_win = vim.api.nvim_get_current_win()
-    end)
-    if new_win then
-      mini_files.set_target_window(new_win)
-      mini_files.go_in({ close_on_file = true })
+local open_file_in_new_window = function(dir)
+  return function()
+    local entry = mini_files.get_fs_entry()
+    if entry == nil then
+      vim.notify('请先保存该条目', vim.log.levels.WARN)
+    elseif entry.fs_type ~= 'file' then
+      vim.notify('仅支持在新窗口中打开文件', vim.log.levels.WARN)
+    else
+      local target, new_win = mini_files.get_explorer_state().target_window
+      if target == nil then return end
+      vim.api.nvim_win_call(target, function()
+        if dir == 'j' then
+          vim.cmd('split')
+        elseif dir == 'l' then
+          vim.cmd('vertical split')
+        end
+        new_win = vim.api.nvim_get_current_win()
+      end)
+      if new_win then
+        mini_files.set_target_window(new_win)
+        mini_files.go_in({ close_on_file = true })
+      end
     end
   end
 end
@@ -76,11 +82,15 @@ end
 utils.create_autocmd('User', {
   pattern = 'MiniFilesBufferCreate',
   callback = function(event)
-    utils.keymap('n', 'H', toggle_hidden, {
+    utils.keymap('n', '<m-h>', toggle_hidden, {
       buffer = event.data.buf_id,
       desc = 'Toggle hidden',
     })
-    utils.keymap('n', 'L', open_file_in_new_window, {
+    utils.keymap('n', '<m-j>', open_file_in_new_window('j'), {
+      buffer = event.data.buf_id,
+      desc = 'Go to entry plus (split)',
+    })
+    utils.keymap('n', '<m-l>', open_file_in_new_window('l'), {
       buffer = event.data.buf_id,
       desc = 'Go to entry plus (vsplit)',
     })
@@ -90,7 +100,8 @@ utils.create_autocmd('User', {
 buffer_manager.setup({
   select_menu_item_commands = {
     edit = { key = 'l', command = 'edit' },
-    split_edit = { key = 'L', command = 'vertical split' },
+    vertical_split_edit = { key = '<m-l>', command = 'vertical split' },
+    split_edit = { key = '<m-j>', command = 'split' },
   },
   highlight = 'Normal:BufferManagerNormal',
   order_buffers = 'lastused',

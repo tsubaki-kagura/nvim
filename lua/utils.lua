@@ -46,6 +46,7 @@ M.plugin_ft = {
   minifiles = true,
   ['minifiles-help'] = true,
   buffer_manager = true,
+  fzf = true,
 }
 
 return M

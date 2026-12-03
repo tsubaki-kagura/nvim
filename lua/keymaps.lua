@@ -36,10 +36,10 @@ keymap('n', '<c-j>', '<c-w>j')
 keymap('n', '<c-k>', '<c-w>k')
 keymap('n', '<c-l>', '<c-w>l')
 
-keymap('n', '<a-h>', '<cmd>vertical resize +1<cr>')
-keymap('n', '<a-j>', '<cmd>resize -1<cr>')
-keymap('n', '<a-k>', '<cmd>resize +1<cr>')
-keymap('n', '<a-l>', '<cmd>vertical resize -1<cr>')
+keymap('n', '<m-h>', '<cmd>vertical resize +1<cr>')
+keymap('n', '<m-j>', '<cmd>resize -1<cr>')
+keymap('n', '<m-k>', '<cmd>resize +1<cr>')
+keymap('n', '<m-l>', '<cmd>vertical resize -1<cr>')
 
 keymap('v', 'p', '"_xP')
 
