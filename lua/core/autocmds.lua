@@ -1,6 +1,11 @@
 -- 创建用户自动命令组
 local group = vim.api.nvim_create_augroup('user.autocmds', {})
 
+-- 创建自定义自动命令创建函数
+local create_autocmd = function(event, opts)
+    vim.api.nvim_create_autocmd(event, vim.tbl_extend('force', { group = group }, opts))
+end
+
 -- 跳过光标恢复的文件类型
 local skip_restore_cursor_ft = {
     gitcommit = true,
@@ -8,8 +13,7 @@ local skip_restore_cursor_ft = {
 }
 
 -- 打开文件时, 将光标恢复至上次退出时的位置
-vim.api.nvim_create_autocmd('BufWinEnter', {
-    group = group,
+create_autocmd('BufWinEnter', {
     callback = function(event)
         local buf = event.buf
         if vim.b[buf].did_restore_cursor then return end
@@ -20,5 +24,19 @@ vim.api.nvim_create_autocmd('BufWinEnter', {
         if mark[1] < 1 or mark[1] > lcount then return end
         vim.api.nvim_win_set_cursor(event.win, mark)
         vim.b[buf].did_restore_cursor = true
+    end,
+})
+
+-- 仅在 UI 就绪后, 联通系统剪贴板
+create_autocmd('UIEnter', {
+    callback = function()
+        vim.o.clipboard = 'unnamedplus'
+    end,
+})
+
+-- 复制/粘贴选区后, 短暂高亮选区
+create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
+    callback = function()
+        vim.hl.hl_op({ higroup = 'Visual', timeout = vim.o.updatetime })
     end,
 })

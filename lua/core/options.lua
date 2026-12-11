@@ -26,3 +26,7 @@ vim.o.splitkeep = 'screen'
 -- 配置视口滚动时光标与视口边缘间的距离
 vim.o.scrolloff = 8
 vim.o.sidescrolloff = 8
+
+-- 配置快捷键等待时长和空转事件响应时长
+vim.o.timeoutlen = 250
+vim.o.updatetime = 250
