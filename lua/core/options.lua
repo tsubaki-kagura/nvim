@@ -30,3 +30,13 @@ vim.o.sidescrolloff = 8
 -- 配置快捷键等待时长和空转事件响应时长
 vim.o.timeoutlen = 250
 vim.o.updatetime = 250
+
+-- 配置"垂直标尺"限定宽度并开启光标行高亮
+vim.o.colorcolumn = '100'
+vim.o.cursorline = true
+
+-- 配置"垂直标尺"使用与光标行相同的高亮
+vim.api.nvim_set_hl(0, 'ColorColumn', { link = 'CursorLine' })
+
+-- 开启重做文件支持, 以实现撤销持久化
+vim.o.undofile = true
