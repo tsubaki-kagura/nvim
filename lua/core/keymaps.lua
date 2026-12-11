@@ -21,4 +21,23 @@ create_keymaps('i', {
     ['<m-l>'] = { rhs = '<right>', desc = '向右移动光标' },
 })
 
-vim.keymap.set('n', '<leader>rs', '<cmd>restart<cr>', { silent = true, desc = '重启 Neovim' })
+-- 定义 normal 模式下的按键映射
+create_keymaps('n', {
+    ['<leader>rs'] = { rhs = '<cmd>restart<cr>', desc = '重启 Neovim' },
+    ['<leader>wj'] = { rhs = '<cmd>split<cr>', desc = '垂直方向生成新窗口' },
+    ['<leader>wl'] = { rhs = '<cmd>vertical split<cr>', desc = '水平方向生成新窗口' },
+    ['<leader>wd'] = { rhs = '<cmd>close<cr>', desc = '关闭当前窗口' },
+    ['<leader>wo'] = { rhs = '<cmd>only<cr>', desc = '关闭除当前窗口外的其他窗口' },
+    ['<c-h>'] = { rhs = '<c-w>h', desc = '跳转到左侧窗口' },
+    ['<c-j>'] = { rhs = '<c-w>j', desc = '跳转到下方窗口' },
+    ['<c-k>'] = { rhs = '<c-w>k', desc = '跳转到上方窗口' },
+    ['<c-l>'] = { rhs = '<c-w>l', desc = '跳转到右侧窗口' },
+    ['<m-h>'] = { rhs = '<cmd>vertical resize +1<cr>', desc = '窗口宽度 + 1' },
+    ['<m-j>'] = { rhs = '<cmd>resize -1<cr>', desc = '窗口高度 - 1' },
+    ['<m-k>'] = { rhs = '<cmd>resize +1<cr>', desc = '窗口高度 + 1' },
+    ['<m-l>'] = { rhs = '<cmd>vertical resize -1<cr>', desc = '窗口宽度 - 1' },
+    ['<leader>ch'] = { rhs = '<cmd>nohlsearch<cr>', desc = '清除搜索高亮' },
+    U = { rhs = '<c-r>', desc = '重做/反撤销' },
+    ['+'] = { rhs = '<c-a>', desc = '数字 + 1' },
+    ['-'] = { rhs = '<c-x>', desc = '数字 - 1' },
+})
