@@ -40,3 +40,18 @@ create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
         vim.hl.hl_op({ higroup = 'Visual', timeout = vim.o.updatetime })
     end,
 })
+
+-- 进入/离开 insert 模式后, 开启/关闭"垂直标尺"
+create_autocmd({ 'InsertEnter', 'InsertLeave' }, {
+    callback = function(event)
+        local win = event.win
+        if not vim.w[win].saved_colorcolumn and vim.wo[win].colorcolumn then
+            vim.w[win].saved_colorcolumn = vim.wo[win].colorcolumn
+        end
+        if event.event == 'InsertEnter' then
+            vim.wo[win].colorcolumn = ''
+        elseif event.event == 'InsertLeave' then
+            vim.wo[win].colorcolumn = vim.w[win].saved_colorcolumn
+        end
+    end,
+})
