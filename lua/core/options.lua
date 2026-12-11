@@ -40,3 +40,31 @@ vim.api.nvim_set_hl(0, 'ColorColumn', { link = 'CursorLine' })
 
 -- 开启重做文件支持, 以实现撤销持久化
 vim.o.undofile = true
+
+-- 开启搜索忽略大小写(若输入包含大写字母则不忽略大小写)
+vim.o.ignorecase = true
+vim.o.smartcase = true
+
+-- 配置补全菜单样式
+vim.o.pumheight = 10
+vim.o.pumborder = 'rounded'
+
+-- 配置 insert 模式下的补全行为
+vim.o.completeopt = 'menuone,noselect,popup'
+vim.o.infercase = true -- 根据已输入的文本预测补全文本大小写(需开启 ignorecase)
+
+-- 配置 command 模式下的补全行为
+vim.o.wildmode = 'longest,full'
+
+-- 配置报告行数修改的阈值
+vim.o.report = 0
+
+-- 开启退出保存确认
+vim.o.confirm = true
+
+-- 开启空白字符显示并配置其样式
+vim.o.list = true
+vim.o.listchars = 'tab: ,trail:•'
+
+-- 配置缓冲区末尾的占位填充符
+vim.o.fillchars = 'eob: '
