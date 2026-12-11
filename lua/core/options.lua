@@ -1,0 +1,17 @@
+-- 开启行号和相对行号
+vim.o.number = true
+vim.o.relativenumber = true
+
+-- 关闭文本折行
+vim.o.wrap = false
+
+-- 配置默认缩进宽度
+vim.o.tabstop = 4 -- <tab> 的渲染宽度
+vim.o.softtabstop = -1 -- insert 模式下的缩进宽度(值为负数时, 将使用 shiftwidth 的值)
+vim.o.shiftwidth = 0 -- normal 模式下的缩进宽度(值为 0 时, 将使用 tabstop 的值)
+
+-- 开启 normal 模式下的缩进宽度对齐
+vim.o.shiftround = true
+
+-- 开启insert 模式下的 <tab> 展开(已有 <tab> 不做处理)
+vim.o.expandtab = true
