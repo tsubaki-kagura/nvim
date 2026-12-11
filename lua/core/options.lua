@@ -15,3 +15,14 @@ vim.o.shiftround = true
 
 -- 开启insert 模式下的 <tab> 展开(已有 <tab> 不做处理)
 vim.o.expandtab = true
+
+-- 开启新窗口生成于下方/右侧
+vim.o.splitbelow = true
+vim.o.splitright = true
+
+-- 配置新窗口生成时尽量减少原窗口视口的跳动
+vim.o.splitkeep = 'screen'
+
+-- 配置视口滚动时光标与视口边缘间的距离
+vim.o.scrolloff = 8
+vim.o.sidescrolloff = 8
