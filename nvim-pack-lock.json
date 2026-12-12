@@ -11,6 +11,10 @@
     "mini.icons": {
       "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
       "src": "https://github.com/nvim-mini/mini.icons.git"
+    },
+    "tiny-cmdline.nvim": {
+      "rev": "497b21f5482a6ec6c2acb4b7b8c5258b94b343e2",
+      "src": "https://github.com/rachartier/tiny-cmdline.nvim.git"
     }
   }
 }
