@@ -15,10 +15,8 @@ local skip_restore_cursor_ft = {
 -- 展示文件内容时, 将光标恢复至上次退出时的位置
 create_autocmd('BufWinEnter', {
   callback = function(event)
-    local buf = event.buf
-    if vim.b[buf].did_restore_cursor then return end
-    local ft = vim.bo[event.buf].filetype
-    if skip_restore_cursor_ft[ft] then return end
+    local buf, ft = event.buf, vim.bo[event.buf].filetype
+    if vim.b[buf].did_restore_cursor or skip_restore_cursor_ft[ft] then return end
     local mark = vim.api.nvim_buf_get_mark(buf, '"')
     local lcount = vim.api.nvim_buf_line_count(buf)
     if mark[1] < 1 or mark[1] > lcount then return end
