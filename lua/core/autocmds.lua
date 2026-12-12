@@ -12,7 +12,7 @@ local skip_restore_cursor_ft = {
   gitrebase = true,
 }
 
--- 打开文件时, 将光标恢复至上次退出时的位置
+-- 展示文件内容时, 将光标恢复至上次退出时的位置
 create_autocmd('BufWinEnter', {
   callback = function(event)
     local buf = event.buf
@@ -24,6 +24,22 @@ create_autocmd('BufWinEnter', {
     if mark[1] < 1 or mark[1] > lcount then return end
     vim.api.nvim_win_set_cursor(event.win, mark)
     vim.b[buf].did_restore_cursor = true
+  end,
+})
+
+-- 需要开启文本包裹的文件类型
+local textwrap_ft = {
+  gitcommit = true,
+  gitrebase = true,
+  markdown = true,
+  text = true,
+}
+
+-- 展示文件内容时, 开启文本包裹
+create_autocmd('BufWinEnter', {
+  callback = function(event)
+    local win, ft = event.win, vim.bo[event.buf].filetype
+    vim.wo[win].wrap = textwrap_ft[ft] or false
   end,
 })
 
