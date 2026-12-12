@@ -1,0 +1,23 @@
+-- 关闭远程插件支持
+vim.g.loaded_remote_plugins = 1
+
+-- 关闭非必要的插件提供商
+for _, provider in pairs({ 'node', 'perl', 'python3', 'ruby' }) do
+  vim.g[('loaded_%s_provider'):format(provider)] = 0
+end
+
+-- 生成插件完整地址
+local gh = function(repo)
+  return ('https://github.com/%s.git'):format(repo)
+end
+
+-- 安装插件
+vim.pack.add({
+  {
+    src = gh('catppuccin/nvim'),
+    name = 'catppuccin',
+  },
+})
+
+-- 导入插件配置
+require('plugins.catppuccin')

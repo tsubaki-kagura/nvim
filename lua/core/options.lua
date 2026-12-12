@@ -35,9 +35,6 @@ vim.o.updatetime = 250
 vim.o.colorcolumn = '100'
 vim.o.cursorline = true
 
--- 配置"垂直标尺"使用与光标行相同的高亮
-vim.api.nvim_set_hl(0, 'ColorColumn', { link = 'CursorLine' })
-
 -- 开启重做文件支持, 以实现撤销持久化
 vim.o.undofile = true
 
@@ -68,3 +65,9 @@ vim.o.listchars = 'tab: ,trail:•'
 
 -- 配置缓冲区末尾的占位填充符
 vim.o.fillchars = 'eob: '
+
+-- 配置浮窗边框样式
+vim.o.winborder = 'rounded'
+
+-- 配置 checkhealth 界面使用浮窗显示
+vim.g.health = { style = 'float' }
