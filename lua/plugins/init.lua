@@ -17,7 +17,10 @@ vim.pack.add({
     src = gh('catppuccin/nvim'),
     name = 'catppuccin',
   },
+  gh('nvim-mini/mini.icons'),
+  gh('nvim-lualine/lualine.nvim'),
 })
 
 -- 导入插件配置
 require('plugins.catppuccin')
+require('plugins.lualine')

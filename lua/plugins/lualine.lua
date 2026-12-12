@@ -1,0 +1,112 @@
+local icons = require('mini.icons')
+local lualine = require('lualine')
+local colors = require('catppuccin.palettes').get_palette('mocha')
+
+-- 关闭模式显示
+vim.o.showmode = false
+
+-- 配置 mini.icons 插件
+icons.setup({ style = 'glyph' })
+icons.mock_nvim_web_devicons() -- 模拟 nvim-web-devicons 插件调用
+
+-- 抽取公共组件
+local common_components = {
+  filetype = {
+    'filetype',
+    separator = { right = '' },
+    fmt = function(text)
+      return text == '' and 'unknown' or text
+    end,
+  },
+  encoding = {
+    'encoding',
+    icon = '',
+    color = { fg = colors.teal },
+    padding = { left = 1 },
+    fmt = function(text)
+      return text:upper()
+    end,
+  },
+  filename = {
+    'filename',
+    symbols = {
+      modified = '󰷬',
+      readonly = '󰷧',
+      unnamed = '󰄰',
+      newfile = '',
+    },
+  },
+  filesize = {
+    'filesize',
+    icon = '',
+    color = { bg = colors.surface1 },
+    separator = { left = '', right = '' },
+  },
+  fileformat = {
+    'fileformat',
+    icon = '󰘤',
+    color = { fg = colors.teal },
+    symbols = {
+      unix = 'LF',
+      dos = 'CRLF',
+      mac = 'CR',
+    },
+  },
+  progress = {
+    'progress',
+    icon = '',
+    separator = { left = '' },
+  },
+}
+
+-- 配置 lualine 插件
+lualine.setup({
+  options = {
+    theme = 'catppuccin-nvim',
+    component_separators = { left = '' },
+  },
+  sections = { -- 聚焦时的状态栏
+    lualine_a = {
+      {
+        'mode',
+        separator = { left = '' },
+        fmt = function(text)
+          local mid = text:sub(2, 2) == '-' and 3 or 1
+          return text:sub(1, mid) .. text:sub(mid + 1):lower()
+        end,
+      },
+    },
+    lualine_b = { common_components.filetype },
+    lualine_c = { common_components.encoding, common_components.filename },
+    lualine_x = {
+      {
+        'branch',
+        icon = '',
+        color = { fg = colors.pink },
+      },
+      common_components.filesize,
+      common_components.fileformat,
+    },
+    lualine_y = { common_components.progress },
+    lualine_z = {
+      {
+        'location',
+        separator = { right = '' },
+      },
+    },
+  },
+  inactive_sections = { -- 离焦时的状态栏
+    lualine_b = {
+      vim.tbl_deep_extend('force', common_components.filetype, {
+        separator = { left = '' },
+      }),
+    },
+    lualine_c = { common_components.encoding, common_components.filename },
+    lualine_x = { common_components.filesize, common_components.fileformat },
+    lualine_y = {
+      vim.tbl_deep_extend('force', common_components.progress, {
+        separator = { right = '' },
+      }),
+    },
+  },
+})
