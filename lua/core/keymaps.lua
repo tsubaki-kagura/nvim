@@ -50,3 +50,24 @@ create_keymaps('x', {
     ['<m-k>'] = { rhs = ':m \'<-2<cr>gv=gv', desc = '上移选区' },
     ['<m-l>'] = { rhs = '>gv', desc = '右缩进选区' },
 })
+
+-- 创建考虑文本包裹时的移动映射回调
+local wrap_move = function(key)
+    return function()
+        return vim.wo.wrap and 'g' .. key or key
+    end
+end
+
+-- 定义 normal/visual 模式下的按键映射
+create_keymaps({ 'n', 'x' }, {
+    x = { rhs = '"_x', desc = '删除选区(不写入寄存器)' },
+    c = { rhs = '"_c', desc = '修改选区(不写入寄存器)' },
+    j = { rhs = wrap_move('j'), expr = true, desc = '向下移动光标(开启文本包裹时, 按屏幕行移动)' },
+    k = { rhs = wrap_move('k'), expr = true, desc = '向上移动光标(开启文本包裹时, 按屏幕行移动)' },
+})
+
+-- 定义 normal/visual/operator 模式下的按键映射
+create_keymaps({ 'n', 'x', 'o' }, {
+    H = { rhs = '^', desc = '跳转到行首(第一个非空字符)' },
+    L = { rhs = '$', desc = '跳转到行尾' },
+})
