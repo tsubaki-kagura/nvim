@@ -108,6 +108,13 @@ lualine.setup({
         end,
       },
       {
+        'searchcount',
+        icon = '󰱼',
+        color = { fg = colors.rosewater },
+        timeout = vim.o.updatetime,
+        padding = { left = 1 },
+      },
+      {
         'branch',
         icon = '',
         color = { fg = colors.pink },
