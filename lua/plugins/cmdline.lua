@@ -14,6 +14,8 @@ ui2.enable({
       shell_err = 'pager',
       shell_out = 'pager',
       shell_ret = 'pager',
+      lua_print = 'pager',
+      lua_error = 'pager',
     },
   },
 })
