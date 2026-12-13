@@ -42,6 +42,7 @@ end
 -- 配置 cmdline 插件
 cmdline.setup({
   position = { y = '25%' },
+  native_types = {},
   title = {
     enabled = true,
     pos = 'left',
@@ -50,6 +51,8 @@ cmdline.setup({
       { type = ':', pattern = '^%s*!', title = ' Shell ' },
       { type = ':', pattern = '^%s*he?l?p?%s+', title = ' Help ' },
       { type = ':', pattern = '^%s*=', title = ' Expression ' },
+      { type = '/', title = ' Search ' },
+      { type = '?', title = ' Search ' },
       { title = ' CmdLine ' },
     },
   },
