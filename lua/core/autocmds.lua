@@ -30,14 +30,14 @@ create_autocmd('BufWinEnter', {
 -- 展示文件内容时, 根据文件类型开启/关闭文本包裹
 create_autocmd('BufWinEnter', {
   callback = function(event)
-    utils.toggle_textwrap(event.win, event.buf)
+    utils.auto_toggle_textwrap(event.win, event.buf)
   end,
 })
 
 -- 仅在代码模式中进入/离开 insert 模式后, 开启/关闭"垂直标尺"
 create_autocmd({ 'InsertEnter', 'InsertLeave' }, {
   callback = function(event)
-    utils.auto_toggle_textwrap_in_insert(event.win, event.buf, event.event)
+    utils.auto_toggle_colorcolumn_in_insert(event.win, event.buf, event.event)
   end,
 })
 

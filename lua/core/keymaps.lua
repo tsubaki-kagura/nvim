@@ -1,3 +1,5 @@
+local utils = require('utils')
+
 -- 定义 <leader> 和 <localleader> 为 <space>
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
@@ -40,6 +42,14 @@ create_keymaps('n', {
   U = { rhs = '<c-r>', desc = '重做/反撤销' },
   ['+'] = { rhs = '<c-a>', desc = '数字 + 1' },
   ['-'] = { rhs = '<c-x>', desc = '数字 - 1' },
+  ['<m-z>'] = {
+    rhs = function()
+      local win = vim.api.nvim_get_current_win()
+      local buf = vim.api.nvim_get_current_buf()
+      utils.toggle_textwrap(win, buf)
+    end,
+    desc = '手动切换文本包裹',
+  },
 })
 
 -- 定义 visual 模式下的按键映射

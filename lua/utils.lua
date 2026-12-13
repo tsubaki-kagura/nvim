@@ -13,28 +13,37 @@ local textwrap_config = {
   [true] = {
     wrap = true,
     linebreak = true,
+    showbreak = '󱞵',
     colorcolumn = '',
   },
   [false] = {
     wrap = false,
     linebreak = false,
+    showbreak = '',
   },
 }
 
--- 切换文本包裹
+-- 手动切换文本包裹
 function M.toggle_textwrap(win, buf)
-  local wo, bo = vim.wo[win][0], vim.bo[buf]
-  local is_textwrap = textwrap_ft[bo.filetype] or false
-  for key, value in pairs(textwrap_config[is_textwrap]) do
+  local wo, b = vim.wo[win][0], vim.b[buf]
+  wo.colorcolumn = not wo.wrap and '' or b.saved_colorcolumn
+  for key, value in pairs(textwrap_config[not wo.wrap]) do
     wo[key] = value
-  end
-  if not is_textwrap then -- 仅在代码模式中保存 saved_colorcolumn 变量
-    vim.b[buf].saved_colorcolumn = wo.colorcolumn
   end
 end
 
--- 在 insert 模式中自动切换文本包裹
-function M.auto_toggle_textwrap_in_insert(win, buf, event)
+-- 自动切换文本包裹
+function M.auto_toggle_textwrap(win, buf)
+  local wo, b = vim.wo[win][0], vim.b[buf]
+  b.saved_colorcolumn = wo.colorcolumn -- 保存局部 colorcolumn 修改之前的值, 以供手动切换使用
+  local is_textwrap = textwrap_ft[vim.bo[buf].filetype] or false
+  for key, value in pairs(textwrap_config[is_textwrap]) do
+    wo[key] = value
+  end
+end
+
+-- 仅在代码模式中进入/离开 insert 模式后, 开启/关闭"垂直标尺"
+function M.auto_toggle_colorcolumn_in_insert(win, buf, event)
   if not textwrap_ft[vim.bo[buf].filetype] then
     local wo = vim.wo[win][0]
     if event == 'InsertEnter' then
