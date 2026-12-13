@@ -1,12 +1,7 @@
 local utils = require('utils')
 
--- 创建用户自动命令组
-local group = vim.api.nvim_create_augroup('user.autocmds', {})
-
--- 创建自定义自动命令创建函数
-local create_autocmd = function(event, opts)
-  vim.api.nvim_create_autocmd(event, vim.tbl_extend('force', { group = group }, opts))
-end
+-- 自定义自动命令创建函数
+local create_autocmd = utils.create_autocmd
 
 -- 跳过光标恢复的文件类型
 local skip_restore_cursor_ft = {

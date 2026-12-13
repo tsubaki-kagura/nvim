@@ -1,6 +1,7 @@
 local icons = require('mini.icons')
 local lualine = require('lualine')
 local colors = require('catppuccin.palettes').get_palette('mocha')
+local utils = require('utils')
 
 -- 关闭模式显示
 vim.o.showmode = false
@@ -59,6 +60,19 @@ local common_components = {
   },
 }
 
+-- 维护自定义 register 组件的内部状态
+local register = ''
+utils.create_autocmd({ 'RecordingEnter', 'RecordingLeave' }, {
+  callback = vim.schedule_wrap(function(event)
+    if event.event == 'RecordingEnter' and register == '' then
+      register = vim.fn.reg_recording()
+    elseif event.event == 'RecordingLeave' and register ~= '' then
+      register = ''
+    end
+    lualine.refresh()
+  end),
+})
+
 -- 配置 lualine 插件
 lualine.setup({
   options = {
@@ -80,6 +94,19 @@ lualine.setup({
     lualine_b = { common_components.filetype },
     lualine_c = { common_components.encoding, common_components.filename },
     lualine_x = {
+      {
+        function()
+          return register
+        end,
+        cond = function()
+          return register ~= ''
+        end,
+        icon = '',
+        color = { fg = colors.red },
+        fmt = function(text)
+          return text ~= nil and register or ''
+        end,
+      },
       {
         'branch',
         icon = '',

@@ -54,4 +54,10 @@ function M.auto_toggle_colorcolumn_in_insert(win, buf, event)
   end
 end
 
+-- 自定义自动命令创建函数
+local group = vim.api.nvim_create_augroup('user.autocmds', {})
+function M.create_autocmd(event, opts)
+  vim.api.nvim_create_autocmd(event, vim.tbl_extend('force', { group = group }, opts))
+end
+
 return M
