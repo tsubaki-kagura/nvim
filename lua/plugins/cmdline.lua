@@ -10,14 +10,23 @@ ui2.enable({
     targets = {
       default = 'msg',
       list_cmd = 'pager',
+      shell_cmd = 'pager',
+      shell_err = 'pager',
+      shell_out = 'pager',
+      shell_ret = 'pager',
     },
   },
 })
 
--- 为 pager 窗口添加边框/标题, 并调整其位置
+-- 为 msg/pager 窗口添加边框/标题, 并调整其位置
 local nvim_win_set_config = vim.api.nvim_win_set_config
 vim.api.nvim_win_set_config = function(win, config)
-  if win == ui2.wins.pager and config.row then
+  if win == ui2.wins.msg then
+    config = vim.tbl_extend('force', config, {
+      title = ' Message ',
+      title_pos = 'left',
+    })
+  elseif win == ui2.wins.pager and config.row then
     config = vim.tbl_extend('force', config, {
       border = vim.o.winborder,
       row = config.row - 1,
