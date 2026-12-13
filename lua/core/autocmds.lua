@@ -25,22 +25,6 @@ create_autocmd('BufWinEnter', {
   end,
 })
 
--- 需要开启文本包裹的文件类型
-local textwrap_ft = {
-  gitcommit = true,
-  gitrebase = true,
-  markdown = true,
-  text = true,
-}
-
--- 展示文件内容时, 开启文本包裹
-create_autocmd('BufWinEnter', {
-  callback = function(event)
-    local win, ft = event.win, vim.bo[event.buf].filetype
-    vim.wo[win].wrap = textwrap_ft[ft] or false
-  end,
-})
-
 -- 仅在 UI 就绪后, 联通系统剪贴板
 create_autocmd('UIEnter', {
   callback = function()
@@ -55,17 +39,51 @@ create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
   end,
 })
 
--- 进入/离开 insert 模式后, 开启/关闭"垂直标尺"
+-- 需要开启文本包裹的文件类型
+local textwrap_ft = {
+  gitcommit = true,
+  gitrebase = true,
+  markdown = true,
+  text = true,
+}
+
+-- 文本包裹开启与否的相关配置
+local textwrap_config = {
+  [true] = {
+    wrap = true,
+    linebreak = true,
+    colorcolumn = '',
+  },
+  [false] = {
+    wrap = false,
+    linebreak = false,
+  },
+}
+
+-- 展示文件内容时, 根据文件类型开启/关闭文本包裹
+create_autocmd('BufWinEnter', {
+  callback = function(event)
+    local wo, bo = vim.wo[event.win][0], vim.bo[event.buf]
+    local is_textwrap = textwrap_ft[bo.filetype] or false
+    for key, value in pairs(textwrap_config[is_textwrap]) do
+      wo[key] = value
+    end
+    if not is_textwrap then -- 仅在代码模式中保存 saved_colorcolumn 变量
+      vim.b[event.buf].saved_colorcolumn = wo.colorcolumn
+    end
+  end,
+})
+
+-- 仅在代码模式中进入/离开 insert 模式后, 开启/关闭"垂直标尺"
 create_autocmd({ 'InsertEnter', 'InsertLeave' }, {
   callback = function(event)
-    local win = event.win
-    if not vim.w[win].saved_colorcolumn and vim.wo[win].colorcolumn then
-      vim.w[win].saved_colorcolumn = vim.wo[win].colorcolumn
-    end
-    if event.event == 'InsertEnter' then
-      vim.wo[win].colorcolumn = ''
-    elseif event.event == 'InsertLeave' then
-      vim.wo[win].colorcolumn = vim.w[win].saved_colorcolumn
+    if not textwrap_ft[vim.bo[event.buf].filetype] then
+      local wo = vim.wo[event.win][0]
+      if event.event == 'InsertEnter' then
+        wo.colorcolumn = ''
+      elseif event.event == 'InsertLeave' then
+        wo.colorcolumn = vim.b[event.buf].saved_colorcolumn
+      end
     end
   end,
 })
