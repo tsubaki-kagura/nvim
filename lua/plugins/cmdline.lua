@@ -7,9 +7,26 @@ vim.o.cmdheight = 0
 -- 配置内置 ui2 功能
 ui2.enable({
   msg = {
-    targets = { default = 'msg' },
+    targets = {
+      default = 'msg',
+      list_cmd = 'pager',
+    },
   },
 })
+
+-- 为 pager 窗口添加边框/标题, 并调整其位置
+local nvim_win_set_config = vim.api.nvim_win_set_config
+vim.api.nvim_win_set_config = function(win, config)
+  if win == ui2.wins.pager and config.row then
+    config = vim.tbl_extend('force', config, {
+      border = vim.o.winborder,
+      row = config.row - 1,
+      title = ' Pager ',
+      title_pos = 'center',
+    })
+  end
+  return nvim_win_set_config(win, config)
+end
 
 -- 配置 cmdline 插件
 cmdline.setup({
