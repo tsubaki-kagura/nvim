@@ -78,10 +78,43 @@ utils.create_keymaps('n', {
   }
 })
 
+-- 封装在新的窗口中打开文件的逻辑
+local open_file_in_new_window = function(buf, action)
+  return function()
+    local chunk = {{ ' mini.files ', 'DiagnosticVirtualTextWarn' }}
+    local entry = files.get_fs_entry(buf)
+    if entry == nil then
+      vim.api.nvim_echo(vim.list_extend(chunk, {
+        { ' 无法打开 ' },
+        { '未保存', 'WarningMsg' },
+        { ' 的条目 ' },
+      }), false, {})
+    elseif entry.fs_type == 'directory' then
+      vim.api.nvim_echo(vim.list_extend(chunk, {
+        { ' 仅接受 ' },
+        { '文件', 'WarningMsg' },
+        { ' 作为操作对象 ' },
+      }), false, {})
+    elseif entry.fs_type == 'file' then
+      local state = files.get_explorer_state()
+      local cur_win, target_win = state.target_window, nil
+      vim.api.nvim_win_call(cur_win, function()
+        vim.cmd(action)
+        target_win = vim.api.nvim_get_current_win()
+      end)
+      if target_win then
+        files.set_target_window(target_win)
+        files.go_in({ close_on_file = true })
+      end
+    end
+  end
+end
+
 -- 打开文件管理器后, 动态注册新的按键映射
 utils.create_autocmd('User', {
   pattern = 'MiniFilesBufferCreate',
   callback = function(event)
+    local buf = event.data.buf_id
     utils.create_keymaps('n', {
       ['<m-h>'] = {
         rhs = function()
@@ -91,7 +124,17 @@ utils.create_autocmd('User', {
           })
         end,
         desc = 'Toggle hidden',
-        buf = event.data.buf_id,
+        buf = buf,
+      },
+      ['<m-l>'] = {
+        rhs = open_file_in_new_window(buf, 'vertical split'),
+        desc = 'Go to entry plus(vsplit)',
+        buf = buf,
+      },
+      ['<m-j>'] = {
+        rhs = open_file_in_new_window(buf, 'split'),
+        desc = 'Go to entry plus(split)',
+        buf = buf,
       },
     })
   end,
