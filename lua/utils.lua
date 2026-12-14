@@ -70,4 +70,14 @@ function M.create_keymaps(mode, keymaps)
   end
 end
 
+-- 设置指定 buffer 使用 2 格空格缩进
+function M.use_2_space_indent(buf)
+  local b, bo = vim.b[buf], vim.bo[buf]
+  local prev_undo_ftplugin = b.undo_ftplugin or ''
+  local separator = prev_undo_ftplugin ~= '' and '\n ' or ''
+  local undo_ftplugin = 'setlocal tabstop=' .. bo.tabstop
+  b.undo_ftplugin = prev_undo_ftplugin .. separator .. undo_ftplugin
+  bo.tabstop = 2
+end
+
 return M

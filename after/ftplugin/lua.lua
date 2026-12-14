@@ -1,12 +1,9 @@
+local buf = vim.api.nvim_get_current_buf()
+
 -- 定义守卫, 防止回退命令重复添加
-if vim.b.did_ftplugin_lua then return end
-vim.b.did_ftplugin_lua = true
+if vim.b[buf].did_ftplugin_lua then return end
+vim.b[buf].did_ftplugin_lua = true
 
--- 构建并设置回退命令
-local prev_undo_ftplugin = vim.b.undo_ftplugin or ''
-local separator = prev_undo_ftplugin ~= '' and '\n ' or ''
-local undo_ftplugin = 'setlocal tabstop=' .. vim.bo.tabstop
-vim.b.undo_ftplugin = prev_undo_ftplugin .. separator .. undo_ftplugin
+-- 导入封装了相关逻辑的函数
+require('utils').use_2_space_indent(buf)
 
--- 覆写局部选项
-vim.bo.tabstop = 2
