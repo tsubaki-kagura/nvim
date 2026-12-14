@@ -18,7 +18,7 @@ bm.setup({
 
 -- 快捷打开 buffer manager
 utils.create_keymaps('n', {
-  ['<leader><space>'] = { rhs = bmui.toggle_quick_menu, desc = '' }
+  ['<leader><space>'] = { rhs = bmui.toggle_quick_menu, desc = '打开缓冲区管理器' }
 })
 
 -- 自定义 popup 的标题高亮
