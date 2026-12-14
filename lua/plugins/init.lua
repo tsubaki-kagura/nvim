@@ -31,6 +31,7 @@ vim.pack.add({
   },
   gh('nvim-lua/plenary.nvim'),
   gh('j-morano/buffer_manager.nvim'),
+  gh('nvim-mini/mini.files'),
 })
 
 -- 导入插件配置
