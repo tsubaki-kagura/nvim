@@ -1,4 +1,8 @@
-require('blink.indent').setup({
+local indent = require('blink.indent')
+local pairs = require('blink.pairs')
+
+-- 配置 blink.indent 插件
+indent.setup({
   mappings = {
     object_scope = 'ii', -- 特殊文本对象, 表示当前缩进内的所有行
     object_scope_with_border = 'ai', -- 类似于 ii, 但额外包括缩进的头和尾
@@ -15,3 +19,36 @@ require('blink.indent').setup({
     highlights = { 'BlinkIndentLavender' },
   },
 })
+
+-- 配置 blink.pairs 插件
+pairs.download():timeout(10000)
+  :on_resolve(function()
+    pairs.setup({
+      mappings = {
+        wrap = { -- 配对符移动快捷键
+          ['<c-f>'] = 'motion',
+          ['<c-b>'] = 'motion_reverse',
+          ['<c-s-b>'] = false,
+        },
+      },
+      highlights = {
+        groups = {
+          'BlinkPairsText',
+          'BlinkPairsLavender',
+          'BlinkPairsBlue',
+          'BlinkPairsSapphire',
+          'BlinkPairsSky',
+          'BlinkPairsTeal',
+          'BlinkPairsGreen',
+        },
+        unmatched_group = 'BlinkPairsUnmatched',
+        matchparen = {
+          include_surrounding = true,
+          group = 'BlinkPairsMatchParen',
+        },
+      },
+    })
+  end)
+  :on_reject(function(err)
+    vim.api.nvim_echo({{ vim.inspect(err), 'ErrorMsg' }}, true, {})
+  end)

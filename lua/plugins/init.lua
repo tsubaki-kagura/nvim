@@ -6,6 +6,9 @@ for _, provider in pairs({ 'node', 'perl', 'python3', 'ruby' }) do
   vim.g[('loaded_%s_provider'):format(provider)] = 0
 end
 
+-- 关闭内置配对符高亮支持
+vim.g.loaded_matchparen = 1
+
 -- 生成插件完整地址
 local gh = function(repo)
   return ('https://github.com/%s.git'):format(repo)
@@ -21,6 +24,11 @@ vim.pack.add({
   gh('nvim-lualine/lualine.nvim'),
   gh('rachartier/tiny-cmdline.nvim'),
   gh('saghen/blink.indent'),
+  gh('tsubaki-kagura/blink.lib'),
+  {
+    src = gh('saghen/blink.pairs'),
+    version = vim.version.range('*'),
+  },
 })
 
 -- 导入插件配置
