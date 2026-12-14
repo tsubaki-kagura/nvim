@@ -63,14 +63,14 @@ local common_components = {
 -- 维护自定义 register 组件的内部状态
 local register = ''
 utils.create_autocmd({ 'RecordingEnter', 'RecordingLeave' }, {
-  callback = vim.schedule_wrap(function(event)
+  callback = function(event)
     if event.event == 'RecordingEnter' and register == '' then
       register = vim.fn.reg_recording()
     elseif event.event == 'RecordingLeave' and register ~= '' then
       register = ''
     end
-    lualine.refresh()
-  end),
+    vim.schedule(lualine.refresh)
+  end,
 })
 
 -- 配置 lualine 插件
