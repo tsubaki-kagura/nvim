@@ -9,6 +9,8 @@ require('catppuccin').setup({
         Visual = { style = {} }, -- 去除 Visual 粗体
         WinSeparator = { fg = colors.subtext0 },
         MsgArea = { bg = colors.mantle },
+        BlinkIndent = { fg = colors.surface1 },
+        BlinkIndentLavender = { fg = colors.lavender },
       }
     end,
   },

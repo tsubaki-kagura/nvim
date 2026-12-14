@@ -20,9 +20,11 @@ vim.pack.add({
   gh('nvim-mini/mini.icons'),
   gh('nvim-lualine/lualine.nvim'),
   gh('rachartier/tiny-cmdline.nvim'),
+  gh('saghen/blink.indent'),
 })
 
 -- 导入插件配置
 require('plugins.catppuccin')
 require('plugins.lualine')
 require('plugins.cmdline')
+require('plugins.blink')
