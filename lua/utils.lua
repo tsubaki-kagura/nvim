@@ -60,4 +60,14 @@ function M.create_autocmd(event, opts)
   vim.api.nvim_create_autocmd(event, vim.tbl_extend('force', { group = group }, opts))
 end
 
+-- 自定义按键映射创建函数
+function M.create_keymaps(mode, keymaps)
+  for lhs, keymap in pairs(keymaps) do
+    local rhs = '<nop>'
+    rhs, keymap.rhs = keymap.rhs, nil
+    local opts = vim.tbl_extend('force', { silent = true }, keymap)
+    vim.keymap.set(mode, lhs, rhs, opts)
+  end
+end
+
 return M

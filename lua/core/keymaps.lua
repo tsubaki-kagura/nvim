@@ -4,15 +4,8 @@ local utils = require('utils')
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
--- 创建自定义按键映射创建函数
-local create_keymaps = function(mode, keymaps)
-  for lhs, keymap in pairs(keymaps) do
-    local rhs = '<nop>'
-    rhs, keymap.rhs = keymap.rhs, nil
-    local opts = vim.tbl_extend('force', { silent = true }, keymap)
-    vim.keymap.set(mode, lhs, rhs, opts)
-  end
-end
+-- 自定义按键映射创建函数
+local create_keymaps = utils.create_keymaps
 
 -- 定义 insert 模式下的按键映射
 create_keymaps('i', {

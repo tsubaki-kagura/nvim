@@ -29,6 +29,8 @@ vim.pack.add({
     src = gh('saghen/blink.pairs'),
     version = vim.version.range('*'),
   },
+  gh('nvim-lua/plenary.nvim'),
+  gh('j-morano/buffer_manager.nvim'),
 })
 
 -- 导入插件配置
@@ -36,3 +38,4 @@ require('plugins.catppuccin')
 require('plugins.lualine')
 require('plugins.cmdline')
 require('plugins.blink')
+require('plugins.explorer')

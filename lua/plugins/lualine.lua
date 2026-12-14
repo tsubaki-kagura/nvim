@@ -78,7 +78,7 @@ lualine.setup({
   options = {
     theme = 'catppuccin-nvim',
     component_separators = { left = '' },
-    ignore_focus = { 'pager' },
+    ignore_focus = { 'pager', 'buffer_manager' },
   },
   sections = { -- 聚焦时的状态栏
     lualine_a = {

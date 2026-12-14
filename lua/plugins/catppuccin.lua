@@ -24,6 +24,10 @@ require('catppuccin').setup({
           bg = colors.surface1,
           style = { 'bold' },
         },
+        BufferManager = {
+          fg = colors.blue,
+          bg = colors.mantle,
+        },
       }
     end,
   },
