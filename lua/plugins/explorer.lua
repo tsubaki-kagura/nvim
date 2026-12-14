@@ -31,8 +31,15 @@ popup.create = function(what, opts)
   return create(what, opts)
 end
 
+-- 维护隐藏文件的显示状态
+local hide_dotfiles = true
+local hidden_filter = function(entry)
+  return not (hide_dotfiles and vim.startswith(entry.name, '.'))
+end
+
 -- 配置 mini.files 插件
 files.setup({
+  content = { filter = hidden_filter }, -- 默认不显示隐藏文件
   mappings = {
     close = 'q',
     go_in_plus = 'l',
@@ -69,4 +76,23 @@ utils.create_keymaps('n', {
     end,
     desc = '打开文件管理器',
   }
+})
+
+-- 打开文件管理器后, 动态注册新的按键映射
+utils.create_autocmd('User', {
+  pattern = 'MiniFilesBufferCreate',
+  callback = function(event)
+    utils.create_keymaps('n', {
+      ['<m-h>'] = {
+        rhs = function()
+          hide_dotfiles = not hide_dotfiles
+          files.refresh({
+            content = { filter = hidden_filter },
+          })
+        end,
+        desc = 'Toggle hidden',
+        buf = event.data.buf_id,
+      },
+    })
+  end,
 })
