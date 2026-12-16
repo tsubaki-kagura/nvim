@@ -24,7 +24,7 @@ vim.pack.add({
   gh('nvim-lualine/lualine.nvim'),
   gh('rachartier/tiny-cmdline.nvim'),
   gh('saghen/blink.indent'),
-  gh('tsubaki-kagura/blink.lib'),
+  gh('saghen/blink.lib'),
   {
     src = gh('saghen/blink.pairs'),
     version = vim.version.range('*'),

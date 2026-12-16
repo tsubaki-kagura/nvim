@@ -5,8 +5,8 @@
       "src": "https://github.com/saghen/blink.indent.git"
     },
     "blink.lib": {
-      "rev": "ed8dbea9637b7f82ba7d54d9d84b47c5935574a2",
-      "src": "https://github.com/tsubaki-kagura/blink.lib.git"
+      "rev": "e53ebc7dbb1794c97788c85c7c6100c0403ff586",
+      "src": "https://github.com/saghen/blink.lib.git"
     },
     "blink.pairs": {
       "rev": "c382bc4ba0229211c8ae19491bb7aa930c051a42",
@@ -38,7 +38,7 @@
       "src": "https://github.com/nvim-treesitter/nvim-treesitter.git"
     },
     "nvim-treesitter-context": {
-      "rev": "67f432e59ebddc2a65535b81750cb68e73d11e01",
+      "rev": "020b45f4e7ae427bbd1f2379079c13b34319fd3b",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-context.git"
     },
     "plenary.nvim": {
