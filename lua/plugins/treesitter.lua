@@ -24,13 +24,15 @@ local enable_treesitter_support = function(win, buf, lang)
   if vim.treesitter.query.get(lang, 'indents') then
     vim.bo[buf].indentexpr = treesitter.indentexpr
   end
+  vim.b[buf].did_start_treesitter = true
 end
 
 -- 根据文件类型自动启用对应的 treesitter 支持
-utils.create_autocmd('FileType', {
+utils.create_autocmd('BufWinEnter', {
   callback = function(event)
     local win, buf = event.win, event.buf
-    local bt, ft = vim.bo[buf].buftype, event.match
+    if vim.b[buf].did_start_treesitter then return end
+    local bt, ft = vim.bo[buf].buftype, vim.bo[buf].filetype
     if bt ~= '' or ft == '' then return end
     local lang = vim.treesitter.language.get_lang(ft)
     if vim.list_contains(treesitter.get_installed(), lang) then
