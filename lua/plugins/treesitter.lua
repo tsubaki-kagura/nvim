@@ -11,6 +11,7 @@ end
 
 local utils = require('utils')
 local treesitter = require('nvim-treesitter')
+local ts_ctx = require('treesitter-context')
 
 -- 启用 treesitter 支持
 local enable_treesitter_support = function(win, buf, lang)
@@ -52,5 +53,12 @@ utils.create_autocmd('FileType', {
         { (' %s 暂未被支持 '):format(lang), 'WarningMsg' },
       }, true, {})
     end
+  end,
+})
+
+-- 配置 nvim-treesitter-context 插件
+ts_ctx.setup({
+  on_attach = function(buf)
+    return vim.bo[buf].buftype == '' and vim.bo[buf].filetype ~= ''
   end,
 })

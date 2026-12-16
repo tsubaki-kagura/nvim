@@ -28,6 +28,7 @@ require('catppuccin').setup({
           fg = colors.blue,
           bg = colors.mantle,
         },
+        TreesitterContextLineNumber = { fg = colors.surface2 },
       }
     end,
   },
@@ -57,6 +58,7 @@ require('catppuccin').setup({
         })
       end,
     },
+    treesitter_context = true,
   },
 })
 

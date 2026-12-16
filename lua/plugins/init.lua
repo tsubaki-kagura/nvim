@@ -33,6 +33,7 @@ vim.pack.add({
   gh('j-morano/buffer_manager.nvim'),
   gh('nvim-mini/mini.files'),
   gh('nvim-treesitter/nvim-treesitter'),
+  gh('nvim-treesitter/nvim-treesitter-context'),
 })
 
 -- 导入插件配置
