@@ -28,6 +28,10 @@ require('catppuccin').setup({
           fg = colors.blue,
           bg = colors.mantle,
         },
+        BufferManagerModified = {
+          fg = colors.blue,
+          style = { 'bold' },
+        },
         TreesitterContextLineNumber = { fg = colors.surface2 },
       }
     end,
