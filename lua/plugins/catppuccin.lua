@@ -32,7 +32,8 @@ require('catppuccin').setup({
     end,
   },
   auto_integrations = false,
-  integrations = {
+  integrations = { -- 配置插件集成
+    mini = { enabled = true },
     lualine = { -- 配置 lualine 主题
       mocha = function(colors)
         local theme = function(mode_color)
