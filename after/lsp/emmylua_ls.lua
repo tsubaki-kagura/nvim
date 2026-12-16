@@ -1,3 +1,10 @@
+-- 获取库路径
+local get_library = function()
+  local library = vim.api.nvim_get_runtime_file('lua/', true)
+  local config = vim.fs.joinpath(vim.fn.stdpath('config'), 'lua/')
+  return vim.tbl_filter(function(path) return path ~= config end, library)
+end
+
 return {
   cmd = { 'emmylua_ls' },
   filetypes = { 'lua' },
@@ -15,8 +22,9 @@ return {
       diagnostics = { diagnosticInterval = vim.o.updatetime },
       workspace = {
         ignoreDir = { '.git' },
-        library = vim.api.nvim_get_runtime_file('lua/', true),
-      }
+        library = get_library(),
+      },
+      hint = { enable = true },
     },
   },
 }
