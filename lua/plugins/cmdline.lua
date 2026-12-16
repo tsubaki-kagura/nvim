@@ -16,11 +16,12 @@ ui2.enable({
       shell_ret = 'pager',
       lua_print = 'pager',
       lua_error = 'pager',
+      confirm = 'cmd', -- confirm 消息会从 cmd 重定向到 dialog
     },
   },
 })
 
--- 为 msg/pager 窗口添加边框/标题, 并调整其位置
+-- 为 msg/pager/dialog 窗口添加边框/标题, 并调整其位置
 local nvim_win_set_config = vim.api.nvim_win_set_config
 vim.api.nvim_win_set_config = function(win, config)
   if win == ui2.wins.msg then
@@ -33,6 +34,13 @@ vim.api.nvim_win_set_config = function(win, config)
       border = vim.o.winborder,
       row = config.row - 1,
       title = ' Pager ',
+      title_pos = 'center',
+    })
+  elseif win == ui2.wins.dialog and config.row then
+    config = vim.tbl_extend('force', config, {
+      border = vim.o.winborder,
+      row = config.row - 1,
+      title = ' Dialog ',
       title_pos = 'center',
     })
   end
