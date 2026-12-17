@@ -78,7 +78,10 @@ lualine.setup({
   options = {
     theme = 'catppuccin-nvim',
     component_separators = { left = '' },
-    ignore_focus = { 'pager', 'buffer_manager', 'minifiles', 'minifiles-help', 'mason' },
+    ignore_focus = function(win)
+      local buf = vim.api.nvim_win_get_buf(win)
+      return vim.bo[buf].buftype ~= ''
+    end,
   },
   sections = { -- 聚焦时的状态栏
     lualine_a = {
