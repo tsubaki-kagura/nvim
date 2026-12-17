@@ -6,10 +6,9 @@ vim.o.signcolumn = 'yes'
 -- 配置 lsp 通用基础功能
 utils.create_autocmd('LspAttach', {
   callback = function(event)
-    local buf, client_id = event.buf, event.data.client_id
-    local client = vim.lsp.get_client_by_id(client_id)
-    if client:supports_method('textDocument/inlayHint', buf) then
-      vim.lsp.inlay_hint.enable(true, { bufnr = buf })
+    local client = vim.lsp.get_client_by_id(event.data.client_id)
+    if client:supports_method('textDocument/inlayHint', event.buf) then
+      vim.lsp.inlay_hint.enable(true, { bufnr = event.buf })
     end
   end,
 })
@@ -35,7 +34,7 @@ utils.create_autocmd('LspProgress', {
       { '', 'DiagnosticFloatingWarn' },
       { (' %s '):format(value.message) },
     }, false, {
-      title = (' %s %s'):format(get_spinner(), 'LSP'),
+      title = (' %s %s'):format(value.kind ~= 'end' and get_spinner() or '✓', 'LSP'),
       id = ('%s-%d'):format(client.name, event.data.params.token),
       kind = 'progress',
       source = ('vim.lsp(%s)'):format(client.name),
