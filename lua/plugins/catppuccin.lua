@@ -2,6 +2,7 @@ require('catppuccin').setup({
   flavour = 'mocha',
   term_colors = true,
   styles = { conditionals = {} }, -- 去除条件语句斜体
+  lsp_styles = { inlay_hints = { background = false } }, -- 去除 inlay_hints 背景色
   highlight_overrides = {
     mocha = function(colors)
       return {

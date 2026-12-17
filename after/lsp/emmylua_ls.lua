@@ -5,6 +5,9 @@ local get_library = function()
   return vim.tbl_filter(function(path) return path ~= config end, library)
 end
 
+-- 保存原生 textDocument/inlayHint 处理器
+local original_textDocument_inlayHint = vim.lsp.handlers['textDocument/inlayHint']
+
 return {
   cmd = { 'emmylua_ls' },
   filetypes = { 'lua' },
@@ -26,5 +29,15 @@ return {
       },
       hint = { enable = true },
     },
+  },
+  handlers = {
+    ['textDocument/inlayHint'] = function(err, result, ctx)
+      if result and type(result) == 'table' then
+        for _, resp in ipairs(result) do
+          resp.paddingLeft = false -- 移除 inlay hint 左侧填充
+        end
+      end
+      original_textDocument_inlayHint(err, result, ctx)
+    end,
   },
 }
