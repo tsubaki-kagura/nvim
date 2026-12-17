@@ -16,7 +16,6 @@ ui2.enable({
       shell_ret = 'pager',
       lua_print = 'pager',
       lua_error = 'pager',
-      confirm = 'cmd', -- confirm 消息会从 cmd 重定向到 dialog
     },
   },
 })
@@ -50,7 +49,8 @@ end
 -- 配置 cmdline 插件
 cmdline.setup({
   position = { y = '25%' },
-  native_types = {},
+  native_types = {}, -- 接管 / 和 ? 的输入
+  native_dialogs = false, -- 接管 dialog 的输入
   title = {
     enabled = true,
     pos = 'left',
