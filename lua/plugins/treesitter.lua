@@ -33,7 +33,7 @@ utils.create_autocmd('BufWinEnter', {
     local win, buf = event.win, event.buf
     if vim.b[buf].did_start_treesitter then return end
     local bt, ft = vim.bo[buf].buftype, vim.bo[buf].filetype
-    if bt ~= '' or ft == '' then return end
+    if bt ~= '' or ft == 'directory' or ft == '' then return end
     local lang = vim.treesitter.language.get_lang(ft)
     if vim.list_contains(treesitter.get_installed(), lang) then
       enable_treesitter_support(win, buf, lang)

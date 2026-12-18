@@ -16,6 +16,7 @@ ui2.enable({
       shell_ret = 'pager',
       lua_print = 'pager',
       lua_error = 'pager',
+      confirm = 'cmd', -- 配置 confirm 消息经 cmd 到达 dialog 窗口
     },
   },
 })

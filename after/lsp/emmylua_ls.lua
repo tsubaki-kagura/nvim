@@ -26,8 +26,10 @@ return {
       workspace = {
         ignoreDir = { '.git' },
         library = get_library(),
+        workspaceRoots = { './lua' },
       },
       hint = { enable = true },
+      semanticTokens = { enable = true },
     },
   },
   handlers = {
