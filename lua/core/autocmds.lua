@@ -58,11 +58,11 @@ create_autocmd('MarkSet', {
       { (' %s '):format(event.data.name), 'DiagnosticWarn' },
     }, event.data.line
     if line == 0 then
-      chunk[#chunk + 1] = { 'is no longer set' }
+      table.insert(chunk, { 'is no longer set' })
     else
       local text = vim.api.nvim_buf_get_lines(event.buf, line - 1, line, false)[1]
-      local col = vim.fn.charidx(text, event.data.col) + 1
-      chunk[#chunk + 1] = { ('set at line %d, column %d'):format(line, col) }
+      local col = vim.fn.charidx(text or '', event.data.col) + 1
+      table.insert(chunk, { ('set at line %d, column %d'):format(line, col) })
     end
     vim.api.nvim_echo(chunk, false, {})
   end,
