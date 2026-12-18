@@ -46,6 +46,11 @@ utils.create_autocmd('LspProgress', {
 -- 配置诊断文本显示样式
 vim.diagnostic.config({
   float = { header = '', scope = 'cursor' },
+  jump = {
+    on_jump = function(_, bufnr)
+      vim.diagnostic.open_float({ bufnr = bufnr, focus = false })
+    end,
+  },
   severity_sort = true,
   signs = {
     text = {
@@ -55,7 +60,6 @@ vim.diagnostic.config({
       [vim.diagnostic.severity.HINT] = '',
     },
   },
-  virtual_text = { current_line = true, prefix = '' },
 })
 
 -- 打开诊断窗口
