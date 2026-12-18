@@ -43,5 +43,25 @@ utils.create_autocmd('LspProgress', {
   end,
 })
 
+-- 配置诊断文本显示样式
+vim.diagnostic.config({
+  float = { header = '', scope = 'cursor' },
+  severity_sort = true,
+  signs = {
+    text = {
+      [vim.diagnostic.severity.ERROR] = '',
+      [vim.diagnostic.severity.WARN] = '',
+      [vim.diagnostic.severity.INFO] = '',
+      [vim.diagnostic.severity.HINT] = '',
+    },
+  },
+  virtual_text = { current_line = true, prefix = '' },
+})
+
+-- 打开诊断窗口
+utils.create_keymaps('n', {
+  ['<m-d>'] = { rhs = vim.diagnostic.open_float, desc = '打开诊断窗口' },
+})
+
 -- 启用 lsp
 vim.lsp.enable({ 'emmylua_ls' })
