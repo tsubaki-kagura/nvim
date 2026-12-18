@@ -50,7 +50,7 @@
       "src": "https://github.com/nvim-lua/plenary.nvim.git"
     },
     "tiny-cmdline.nvim": {
-      "rev": "7f5696b0478c1643db4a401fa78ccefb153645cd",
+      "rev": "8f5baa94dda890e8bcad6e303863a9b677e65707",
       "src": "https://github.com/rachartier/tiny-cmdline.nvim.git"
     }
   }
