@@ -43,6 +43,15 @@ create_keymaps('n', {
     end,
     desc = '手动切换文本包裹',
   },
+  ['<leader>cp'] = {
+    rhs = function()
+      local buf = vim.api.nvim_get_current_buf()
+      local name = vim.api.nvim_buf_get_name(buf)
+      if name == '' then return end
+      vim.fn.setreg(vim.v.register, name)
+    end,
+    desc = '复制当前文件路径',
+  },
 })
 
 -- 定义 visual 模式下的按键映射
