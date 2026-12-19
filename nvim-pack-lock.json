@@ -46,8 +46,8 @@
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-context.git"
     },
     "plenary.nvim": {
-      "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
-      "src": "https://github.com/nvim-lua/plenary.nvim.git"
+      "rev": "eded66082f641f42cad18734c29be6a039fd8cc3",
+      "src": "https://github.com/tsubaki-kagura/plenary.nvim.git"
     },
     "tiny-cmdline.nvim": {
       "rev": "8f5baa94dda890e8bcad6e303863a9b677e65707",

@@ -29,7 +29,7 @@ vim.pack.add({
     src = gh('saghen/blink.pairs'),
     version = vim.version.range('*'),
   },
-  gh('nvim-lua/plenary.nvim'),
+  gh('tsubaki-kagura/plenary.nvim'),
   gh('j-morano/buffer_manager.nvim'),
   gh('nvim-mini/mini.files'),
   gh('nvim-treesitter/nvim-treesitter'),
