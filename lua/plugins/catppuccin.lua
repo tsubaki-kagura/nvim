@@ -34,6 +34,7 @@ require('catppuccin').setup({
           style = { 'bold' },
         },
         TreesitterContextLineNumber = { fg = colors.surface2 },
+        DiagnosticVirtualTextSuffix = { fg = colors.subtext0 },
       }
     end,
   },
