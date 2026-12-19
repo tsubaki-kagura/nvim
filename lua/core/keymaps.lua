@@ -57,10 +57,6 @@ create_keymaps('n', {
 -- 定义 visual 模式下的按键映射
 create_keymaps('x', {
   p = { rhs = '"_xP', desc = '替换选区(不写入寄存器)' },
-  ['<m-h>'] = { rhs = '<gv', desc = '左缩进选区' },
-  ['<m-j>'] = { rhs = ':m \'>+1<cr>gv=gv', desc = '下移选区' },
-  ['<m-k>'] = { rhs = ':m \'<-2<cr>gv=gv', desc = '上移选区' },
-  ['<m-l>'] = { rhs = '>gv', desc = '右缩进选区' },
 })
 
 -- 创建考虑文本包裹时的移动映射回调

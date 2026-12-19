@@ -37,6 +37,10 @@
       "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
       "src": "https://github.com/nvim-mini/mini.icons.git"
     },
+    "mini.move": {
+      "rev": "640f7e3524e4d749d4dcaf1b462d974c3d38bd73",
+      "src": "https://github.com/nvim-mini/mini.move.git"
+    },
     "nvim-treesitter": {
       "rev": "244098827df59251e359d0486a7b641532544aa2",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter.git"

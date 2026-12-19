@@ -35,6 +35,7 @@ vim.pack.add({
   gh('nvim-treesitter/nvim-treesitter'),
   gh('nvim-treesitter/nvim-treesitter-context'),
   gh('mason-org/mason.nvim'),
+  gh('nvim-mini/mini.move'),
 })
 
 -- 导入插件配置
@@ -46,3 +47,4 @@ require('plugins.explorer')
 require('plugins.treesitter')
 require('plugins.mason')
 require('plugins.lsp')
+require('plugins.editor')
