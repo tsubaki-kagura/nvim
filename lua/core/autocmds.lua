@@ -12,12 +12,14 @@ local skip_restore_cursor_ft = {
 -- 展示文件内容时, 将光标恢复至上次退出时的位置
 create_autocmd('BufWinEnter', {
   callback = function(event)
-    local buf, ft = event.buf, vim.bo[event.buf].filetype
-    if vim.b[buf].did_restore_cursor or skip_restore_cursor_ft[ft] then return end
-    local mark = vim.api.nvim_buf_get_mark(buf, '"')
-    local lcount = vim.api.nvim_buf_line_count(buf)
-    if mark[1] < 1 or mark[1] > lcount then return end
-    vim.api.nvim_win_set_cursor(event.win, mark)
+    local buf, bt = event.buf, vim.bo[event.buf].buftype
+    if bt ~= '' or vim.b[buf].did_restore_cursor then return end
+    if not skip_restore_cursor_ft[vim.bo[buf].filetype] then
+      local mark = vim.api.nvim_buf_get_mark(buf, '"')
+      local lcount = vim.api.nvim_buf_line_count(buf)
+      if mark[1] < 1 or mark[1] > lcount then return end
+      vim.api.nvim_win_set_cursor(event.win, mark)
+    end
     vim.b[buf].did_restore_cursor = true
   end,
 })
@@ -29,10 +31,10 @@ create_autocmd('BufWinEnter', {
   end,
 })
 
--- 仅在代码模式中进入/离开 insert 模式后, 开启/关闭"垂直标尺"
+-- 进入/离开 insert 模式后, 开启/关闭"垂直标尺"
 create_autocmd({ 'InsertEnter', 'InsertLeave' }, {
   callback = function(event)
-    utils.auto_toggle_colorcolumn_in_insert(event.win, event.buf, event.event)
+    utils.auto_toggle_colorcolumn(event.win, event.buf, event.event)
   end,
 })
 
@@ -54,16 +56,16 @@ create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
 create_autocmd('MarkSet', {
   callback = function(event)
     local chunk, line = {
-      { ' mark ', 'DiagnosticVirtualTextHint' },
-      { (' %s '):format(event.data.name), 'DiagnosticWarn' },
+      { ' mark.set ', 'DiagnosticVirtualTextInfo' },
+      { (' %s '):format(event.data.name), 'WarningMsg' },
     }, event.data.line
     if line == 0 then
-      table.insert(chunk, { 'is no longer set' })
+      table.insert(chunk, { 'removed' })
     else
-      local text = vim.api.nvim_buf_get_lines(event.buf, line - 1, line, false)[1]
-      local col = vim.fn.charidx(text or '', event.data.col) + 1
-      table.insert(chunk, { ('set at line %d, column %d'):format(line, col) })
+      local lines = vim.api.nvim_buf_get_lines(event.buf, math.floor(line - 1), line, true)
+      local col = vim.fn.charidx(lines[1] or '', event.data.col) + 1
+      table.insert(chunk, { ('created at (%d, %d)'):format(line, col) })
     end
-    vim.api.nvim_echo(chunk, false, {})
+    vim.api.nvim_echo(chunk, false, { id = 'mark.set' })
   end,
 })

@@ -24,9 +24,11 @@ local textwrap_config = {
 }
 
 -- 手动切换文本包裹
-function M.toggle_textwrap(win, buf)
-  local wo, b = vim.wo[win][0], vim.b[buf]
-  wo.colorcolumn = not wo.wrap and '' or b.saved_colorcolumn
+function M.toggle_textwrap()
+  local win = vim.api.nvim_get_current_win()
+  local buf = vim.api.nvim_win_get_buf(win)
+  local wo, colorcolumn = vim.wo[win][0], vim.b[buf].saved_colorcolumn
+  wo.colorcolumn = not wo.wrap and '' or colorcolumn
   for key, value in pairs(textwrap_config[not wo.wrap]) do
     wo[key] = value
   end
@@ -43,7 +45,7 @@ function M.auto_toggle_textwrap(win, buf)
 end
 
 -- 仅在代码模式中进入/离开 insert 模式后, 开启/关闭"垂直标尺"
-function M.auto_toggle_colorcolumn_in_insert(win, buf, event)
+function M.auto_toggle_colorcolumn(win, buf, event)
   if not textwrap_ft[vim.bo[buf].filetype] then
     local wo = vim.wo[win][0]
     if event == 'InsertEnter' then
@@ -57,7 +59,8 @@ end
 -- 自定义自动命令创建函数
 local group = vim.api.nvim_create_augroup('user.autocmds', {})
 function M.create_autocmd(event, opts)
-  vim.api.nvim_create_autocmd(event, vim.tbl_extend('force', { group = group }, opts))
+  opts = vim.tbl_extend('force', { group = group }, opts)
+  vim.api.nvim_create_autocmd(event, opts)
 end
 
 -- 自定义按键映射创建函数
@@ -65,8 +68,8 @@ function M.create_keymaps(mode, keymaps)
   for lhs, keymap in pairs(keymaps) do
     local rhs = '<nop>'
     rhs, keymap.rhs = keymap.rhs, nil
-    local opts = vim.tbl_extend('force', { silent = true }, keymap)
-    vim.keymap.set(mode, lhs, rhs, opts)
+    keymap = vim.tbl_extend('force', { silent = true }, keymap)
+    vim.keymap.set(mode, lhs, rhs, keymap)
   end
 end
 

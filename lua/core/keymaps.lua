@@ -35,14 +35,7 @@ create_keymaps('n', {
   U = { rhs = '<c-r>', desc = '重做/反撤销' },
   ['+'] = { rhs = '<c-a>', desc = '数字 + 1' },
   ['-'] = { rhs = '<c-x>', desc = '数字 - 1' },
-  ['<m-z>'] = {
-    rhs = function()
-      local win = vim.api.nvim_get_current_win()
-      local buf = vim.api.nvim_get_current_buf()
-      utils.toggle_textwrap(win, buf)
-    end,
-    desc = '手动切换文本包裹',
-  },
+  ['<m-z>'] = { rhs = utils.toggle_textwrap, desc = '手动切换文本包裹' },
   ['<leader>cp'] = {
     rhs = function()
       local buf = vim.api.nvim_get_current_buf()
@@ -62,7 +55,8 @@ create_keymaps('x', {
 -- 创建考虑文本包裹时的移动映射回调
 local wrap_move = function(key)
   return function()
-    return vim.wo.wrap and 'g' .. key or key
+    local win = vim.api.nvim_get_current_win()
+    return vim.wo[win].wrap and 'g' .. key or key
   end
 end
 

@@ -22,7 +22,7 @@ return {
         version = 'LuaJIT',
         requirePattern = { '?.lua', '?/init.lua' },
       },
-      diagnostics = { diagnosticInterval = 250 },
+      diagnostics = { diagnosticInterval = vim.o.updatetime },
       workspace = {
         ignoreDir = { '.git' },
         library = get_library(),
