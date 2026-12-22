@@ -22,21 +22,19 @@ return {
         version = 'LuaJIT',
         requirePattern = { '?.lua', '?/init.lua' },
       },
-      diagnostics = { diagnosticInterval = vim.o.updatetime },
+      diagnostics = { diagnosticInterval = 250 },
       workspace = {
         ignoreDir = { '.git' },
         library = get_library(),
         workspaceRoots = { './lua' },
       },
-      hint = { enable = true },
-      semanticTokens = { enable = true },
     },
   },
   handlers = {
     ['textDocument/inlayHint'] = function(err, result, ctx)
       if result and type(result) == 'table' then
-        for _, resp in ipairs(result) do
-          resp.paddingLeft = false -- 移除 inlay hint 左侧填充
+        for _, chunk in ipairs(result) do
+          chunk.paddingLeft = false -- 移除 inlay hint 左侧填充
         end
       end
       original_textDocument_inlayHint(err, result, ctx)

@@ -73,14 +73,20 @@ utils.create_autocmd({ 'RecordingEnter', 'RecordingLeave' }, {
   end,
 })
 
+-- 不需要忽略的特殊窗口的缓冲区类型
+local not_ignore_bt = {
+  quickfix = true,
+  help = true,
+}
+
 -- 配置 lualine 插件
 lualine.setup({
   options = {
     theme = 'catppuccin-nvim',
     component_separators = { left = '' },
     ignore_focus = function(win)
-      local buf = vim.api.nvim_win_get_buf(win)
-      return vim.bo[buf].buftype ~= ''
+      local bt = vim.bo[vim.api.nvim_win_get_buf(win)].buftype
+      return not not_ignore_bt[bt] and bt ~= ''
     end,
   },
   sections = { -- 聚焦时的状态栏

@@ -10,6 +10,21 @@ utils.create_autocmd('LspAttach', {
     if client and client:supports_method('textDocument/inlayHint', event.buf) then
       vim.lsp.inlay_hint.enable(true, { bufnr = event.buf })
     end
+
+    -- 创建局部 lsp 按键映射(insert 模式)
+    utils.create_keymaps('i', {
+      ['<m-s>'] = { rhs = vim.lsp.buf.signature_help, desc = '显示函数签名及其文档', buf = event.buf }
+    })
+
+    -- 创建局部 lsp 按键映射(normal 模式)
+    utils.create_keymaps('n', {
+      grn = { rhs = vim.lsp.buf.rename, desc = '符号重命名', buf = event.buf },
+      gra = { rhs = vim.lsp.buf.code_action, desc = '执行代码操作', buf = event.buf },
+      grt = { rhs = vim.lsp.buf.type_definition, desc = '跳转到类定义', buf = event.buf },
+      grd = { rhs = vim.lsp.buf.definition, desc = '跳转到定义', buf = event.buf },
+      grD = { rhs = vim.lsp.buf.declaration, desc = '跳转到声明', buf = event.buf },
+      gri = { rhs = vim.lsp.buf.implementation, desc = '跳转到实现', buf = event.buf },
+    })
   end,
 })
 
@@ -32,7 +47,6 @@ utils.create_autocmd('LspProgress', {
     vim.api.nvim_echo({
       { (' %s '):format(client.name), 'DiagnosticVirtualTextInfo' },
       { progress and (' %d%%'):format(progress) or '', 'DiagnosticFloatingWarn' },
-      { '', 'DiagnosticFloatingWarn' },
       { (' %s '):format(value.message) },
     }, false, {
       title = (' %s %s'):format(value.kind ~= 'end' and get_spinner() or '✓', 'LSP'),
