@@ -7,8 +7,16 @@ vim.o.signcolumn = 'yes'
 utils.create_autocmd('LspAttach', {
   callback = function(event)
     local client = vim.lsp.get_client_by_id(event.data.client_id)
-    if client and client:supports_method('textDocument/inlayHint', event.buf) then
+    if not client then return end
+
+    -- 启用行内参数提示
+    if client:supports_method('textDocument/inlayHint', event.buf) then
       vim.lsp.inlay_hint.enable(true, { bufnr = event.buf })
+    end
+
+    -- 启用基于 lsp 的代码折叠
+    if client:supports_method('textDocument/foldingRange', event.buf) then
+      utils.set_foldexpr(event.win, event.buf, vim.lsp.foldexpr)
     end
 
     -- 创建局部 lsp 按键映射(insert 模式)

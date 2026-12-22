@@ -80,4 +80,16 @@ function M.use_2_space_indent(buf)
   bo.tabstop = 2
 end
 
+function M.set_foldexpr(win, buf, expr)
+  local wo, b = vim.wo[win][0], vim.b[buf]
+  if not b.did_set_foldexpr then
+    wo.foldmethod = 'expr'
+    wo.foldexpr = expr
+    wo.foldlevel = 99
+    b.did_set_foldexpr = true
+  elseif wo.foldexpr ~= vim.lsp.foldexpr and expr == vim.lsp.foldexpr then
+    wo.foldexpr = vim.lsp.foldexpr
+  end
+end
+
 return M
