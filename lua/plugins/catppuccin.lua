@@ -65,6 +65,7 @@ require('catppuccin').setup({
       end,
     },
     treesitter_context = true,
+    mason = true,
   },
 })
 

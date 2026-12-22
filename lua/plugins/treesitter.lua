@@ -17,7 +17,7 @@ local ts_ctx = require('treesitter-context')
 local enable_treesitter_support = function(win, buf, lang)
   vim.treesitter.start(buf, lang)
   if vim.treesitter.query.get(lang, 'folds') then
-    utils.set_foldexpr(win, buf, vim.treesitter.foldexpr)
+    utils.set_fold(win, buf, vim.treesitter.foldexpr)
   end
   if vim.treesitter.query.get(lang, 'indents') then
     vim.bo[buf].indentexpr = treesitter.indentexpr
