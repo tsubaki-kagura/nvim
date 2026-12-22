@@ -27,13 +27,19 @@ local enable_treesitter_support = function(win, buf, lang)
   vim.b[buf].did_start_treesitter = true
 end
 
+-- 不需要 treesitter 的文件类型
+local ignore_ft = {
+  directory = true,
+  [''] = true,
+}
+
 -- 根据文件类型自动启用对应的 treesitter 支持
 utils.create_autocmd('BufWinEnter', {
   callback = function(event)
     local win, buf = event.win, event.buf
     if vim.b[buf].did_start_treesitter then return end
     local bt, ft = vim.bo[buf].buftype, vim.bo[buf].filetype
-    if bt ~= '' or ft == 'directory' or ft == '' then return end
+    if bt ~= '' or ignore_ft[ft] then return end
     local lang = vim.treesitter.language.get_lang(tostring(ft))
     if vim.list_contains(treesitter.get_installed(), lang) then
       enable_treesitter_support(win, buf, lang)
