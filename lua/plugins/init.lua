@@ -35,7 +35,7 @@ vim.pack.add({
   gh('nvim-mini/mini.files'),
   gh('nvim-treesitter/nvim-treesitter'),
   gh('nvim-treesitter/nvim-treesitter-context'),
-  gh('mason-org/mason.nvim'),
+  gh('tsubaki-kagura/mason.nvim'),
   gh('nvim-mini/mini.move'),
 })
 
