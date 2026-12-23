@@ -4,7 +4,7 @@ for _, dependency in pairs(dependencies) do
   if vim.fn.executable(dependency) == 0 then
     return vim.api.nvim_echo({
       { ' nvim-treesitter ', 'DiagnosticVirtualTextWarn' },
-      { (' 缺失必需依赖 %s '):format(dependency), 'WarningMsg' },
+      { (' 缺失必需依赖 %s'):format(dependency), 'WarningMsg' },
     }, true, {})
   end
 end
@@ -22,41 +22,45 @@ local enable_treesitter_support = function(win, buf, lang)
   if vim.treesitter.query.get(lang, 'indents') then
     vim.bo[buf].indentexpr = treesitter.indentexpr
   end
-  vim.b[buf].did_start_treesitter = true
+  vim.b[buf].did_enable_treesitter = true
 end
 
--- 不需要 treesitter 的文件类型
-local ignore_ft = {
-  directory = true,
-  [''] = true,
-}
+-- 根据缓冲区类型和文件类型判断是否需要忽略 treesitter 支持
+local is_ignore = function(buf)
+  local bt, ft = vim.bo[buf].buftype, vim.bo[buf].filetype
+  if bt == '' and ft == 'directory' then
+    return true
+  elseif bt == 'help' and ft == 'help' then
+    return false
+  else
+    return bt ~= '' or ft == ''
+  end
+end
 
 -- 根据文件类型自动启用对应的 treesitter 支持
 utils.create_autocmd('BufWinEnter', {
   callback = function(event)
     local win, buf = event.win, event.buf
-    if vim.b[buf].did_start_treesitter then return end
-    local bt, ft = vim.bo[buf].buftype, vim.bo[buf].filetype
-    if bt ~= '' or ignore_ft[ft] then return end
-    local lang = vim.treesitter.language.get_lang(tostring(ft))
+    if vim.b[buf].did_enable_treesitter or is_ignore(buf) then return end
+    local lang = vim.treesitter.language.get_lang(vim.bo[buf].filetype)
     if vim.list_contains(treesitter.get_installed(), lang) then
       enable_treesitter_support(win, buf, lang)
     elseif vim.list_contains(treesitter.get_available(), lang) then
       treesitter.install({ lang }, { summary = true })
         :await(function(err, ok)
-        if not err and ok then
-          enable_treesitter_support(win, buf, lang)
-        else
-          vim.api.nvim_echo({
-            { ' nvim-treesitter ', 'DiagnosticVirtualTextError' },
-            { vim.inspect(err), 'ErrorMsg' }
-          }, true, {})
-        end
+          if not err and ok then
+            enable_treesitter_support(win, buf, lang)
+          else
+            vim.api.nvim_echo({
+              { ' nvim-treesitter ', 'DiagnosticVirtualTextError' },
+              { (' %s'):format(vim.inspect(err)), 'ErrorMsg' }
+            }, true, {})
+          end
       end)
     else
       vim.api.nvim_echo({
         { ' nvim-treesitter ', 'DiagnosticVirtualTextWarn' },
-        { (' %s 暂未被支持 '):format(lang), 'WarningMsg' },
+        { (' %s 暂未被支持'):format(lang), 'WarningMsg' },
       }, true, {})
     end
   end,
