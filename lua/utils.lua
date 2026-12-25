@@ -83,16 +83,22 @@ function M.use_2_space_indent(buf)
   bo.tabstop = 2
 end
 
--- 设置代码折叠
-function M.set_fold(win, buf, expr)
+-- 配置代码折叠
+function M.set_foldexpr(win, buf, expr)
   local wo, b = vim.wo[win][0], vim.b[buf]
-  if not b.did_set_fold then
-    wo.foldmethod = 'expr'
+  if expr == vim.treesitter.foldexpr then
+    if not b.did_foldexpr then
+      wo.foldexpr = expr
+      b.did_foldexpr = true
+    end
+  elseif expr == vim.lsp.foldexpr then
     wo.foldexpr = expr
-    wo.foldlevel = 99
-    b.did_set_fold = true
-  elseif wo.foldexpr ~= vim.lsp.foldexpr and expr == vim.lsp.foldexpr then
-    wo.foldexpr = vim.lsp.foldexpr
+    b.did_foldexpr = true
+  else
+    vim.api.nvim_echo({
+      { ' foldexpr ', 'DiagnosticVirtualTextWarn' },
+      {  ' 未知的代码折叠表达式', 'WarningMsg' },
+    }, false, {})
   end
 end
 

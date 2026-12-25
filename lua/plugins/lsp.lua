@@ -16,7 +16,9 @@ utils.create_autocmd('LspAttach', {
 
     -- 启用基于 lsp 的代码折叠
     if client:supports_method('textDocument/foldingRange', event.buf) then
-      utils.set_fold(event.win, event.buf, vim.lsp.foldexpr)
+      vim.wo[event.win][0].foldmethod = 'expr'
+      utils.set_foldexpr(event.win, event.buf, vim.lsp.foldexpr)
+      vim.wo[event.win][0].foldlevel = 99
     end
 
     -- 创建局部 lsp 按键映射(insert 模式)
