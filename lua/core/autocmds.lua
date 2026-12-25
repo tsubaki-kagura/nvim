@@ -12,14 +12,14 @@ local skip_restore_cursor_ft = {
 -- 展示文件内容时, 将光标恢复至上次退出时的位置
 create_autocmd('BufWinEnter', {
   callback = function(event)
-    local buf, bt = event.buf, vim.bo[event.buf].buftype
-    if bt ~= '' or vim.b[buf].did_restore_cursor then return end
-    if not skip_restore_cursor_ft[vim.bo[buf].filetype] then
-      local mark = vim.api.nvim_buf_get_mark(buf, '"')
-      local lcount = vim.api.nvim_buf_line_count(buf)
-      if mark[1] < 1 or mark[1] > lcount then return end
-      vim.api.nvim_win_set_cursor(event.win, mark)
-    end
+    local buf, win = event.buf, event.win
+    if vim.b[buf].did_restore_cursor then return end
+    local bt, ft = vim.bo[buf].buftype, vim.bo[buf].filetype
+    if bt ~= '' or skip_restore_cursor_ft[ft] or ft == '' then return end
+    local mark = vim.api.nvim_buf_get_mark(buf, '"')
+    local lcount = vim.api.nvim_buf_line_count(buf)
+    if mark[1] < 1 or mark[1] > lcount then return end
+    vim.api.nvim_win_set_cursor(win, mark)
     vim.b[buf].did_restore_cursor = true
   end,
 })
@@ -66,6 +66,6 @@ create_autocmd('MarkSet', {
       local col = vim.fn.charidx(lines[1] or '', event.data.col) + 1
       table.insert(chunk, { ('created at (%d, %d)'):format(line, col) })
     end
-    vim.api.nvim_echo(chunk, false, { id = 'mark.set' })
+    vim.api.nvim_echo(chunk, false, {})
   end,
 })

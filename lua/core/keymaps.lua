@@ -40,8 +40,19 @@ create_keymaps('n', {
     rhs = function()
       local buf = vim.api.nvim_get_current_buf()
       local name = vim.api.nvim_buf_get_name(buf)
-      if name == '' then return end
-      vim.fn.setreg(vim.v.register, name)
+      if vim.bo[buf].buftype ~= '' or name == '' then
+        vim.api.nvim_echo({
+          { ' keymap ', 'DiagnosticVirtualTextWarn' },
+          {  ' 当前缓冲区不是普通文件缓冲区', 'WarningMsg' },
+        }, false, {})
+      else
+        vim.fn.setreg(vim.v.register, name)
+        vim.api.nvim_echo({
+          { ' keymap ', 'DiagnosticVirtualTextInfo' },
+          { ' 已复制当前文件路径: ' },
+          { name, 'DiagnosticVirtualLinesInfo' },
+        }, false, {})
+      end
     end,
     desc = '复制当前文件路径',
   },
