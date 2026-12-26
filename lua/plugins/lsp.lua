@@ -51,18 +51,19 @@ end
 -- 配置 lsp 加载进度
 utils.create_autocmd('LspProgress', {
   callback = function(event)
-    local value, progress = event.data.params.value, event.data.params.value.percentage
     local client = vim.lsp.get_client_by_id(event.data.client_id)
     if not client then return end
+    local value = event.data.params.value
+    local progress, name = value.percentage, client.name
     vim.api.nvim_echo({
-      { (' %s '):format(client.name), 'DiagnosticVirtualTextInfo' },
+      { (' %s '):format(name), 'DiagnosticVirtualTextInfo' },
       { progress and (' %d%%'):format(progress) or '', 'DiagnosticFloatingWarn' },
       { (' %s '):format(value.message) },
     }, false, {
       title = (' %s %s'):format(value.kind ~= 'end' and get_spinner() or '✓', 'LSP'),
-      id = ('%s-%d'):format(client.name, event.data.params.token),
+      id = ('vim.lsp.%s.%d'):format(name, event.data.params.token),
       kind = 'progress',
-      source = ('vim.lsp(%s)'):format(client.name),
+      source = ('vim.lsp.%s'):format(name),
       status = value.kind ~= 'end' and 'running' or 'success',
     })
   end,
