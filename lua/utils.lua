@@ -102,4 +102,18 @@ function M.set_foldexpr(win, buf, expr)
   end
 end
 
+-- 必需依赖检测
+function M.dependencies_check(plugin, dependencies)
+  for _, dependency in pairs(dependencies) do
+    if vim.fn.executable(dependency) == 0 then
+      vim.api.nvim_echo({
+        { (' %s '):format(plugin), 'DiagnosticVirtualTextWarn' },
+        { (' 缺失必需依赖 %s'):format(dependency), 'WarningMsg' },
+      }, true, {})
+      return false
+    end
+  end
+  return true
+end
+
 return M

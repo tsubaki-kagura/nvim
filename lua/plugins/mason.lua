@@ -1,10 +1,19 @@
-local mason = require('mason')
 local utils = require('utils')
+
+-- 必需依赖
+local dependencies = { 'wget', 'unzip', 'gzip' }
+if vim.fn.has('win64') == 1 then
+  table.insert(dependencies, '7z')
+end
+
+-- 必需依赖检测
+if not utils.dependencies_check('mason', dependencies) then return end
+
+local mason = require('mason')
 
 -- 配置 mason 插件
 mason.setup({
   ui = {
-    check_outdated_packages_on_open = false,
     backdrop = 100,
     icons = {
       package_installed = '✓',

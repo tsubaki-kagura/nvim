@@ -1,15 +1,14 @@
--- 必需依赖检测
-local dependencies = { 'tree-sitter', vim.fn.has('win64') == 1 and 'cl' or 'cc' }
-for _, dependency in pairs(dependencies) do
-  if vim.fn.executable(dependency) == 0 then
-    return vim.api.nvim_echo({
-      { ' nvim-treesitter ', 'DiagnosticVirtualTextWarn' },
-      { (' 缺失必需依赖 %s'):format(dependency), 'WarningMsg' },
-    }, true, {})
-  end
-end
+-- 必需依赖
+local dependencies = {
+  'tar', 'curl', 'tree-sitter',
+  vim.fn.has('win64') == 1 and 'cl' or 'cc',
+}
 
 local utils = require('utils')
+
+-- 必需依赖检测
+if not utils.dependencies_check('nvim-treesitter', dependencies) then return end
+
 local treesitter = require('nvim-treesitter')
 local ts_ctx = require('treesitter-context')
 
