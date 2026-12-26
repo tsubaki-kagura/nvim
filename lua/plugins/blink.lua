@@ -1,5 +1,6 @@
 local indent = require('blink.indent')
 local pairs = require('blink.pairs')
+-- local cmp = require('blink.cmp')
 
 -- 配置 blink.indent 插件
 indent.setup({
@@ -20,8 +21,19 @@ indent.setup({
   },
 })
 
+-- 依赖下载失败的处理器
+local error_handler = function(name)
+  return function(err)
+    vim.api.nvim_echo({
+      { (' blink.%s '):format(name), 'DiagnosticVirtualTextError' },
+      { (' %s'):format(vim.inspect(err)), 'ErrorMsg' },
+    }, true, {})
+  end
+end
+
 -- 配置 blink.pairs 插件
 pairs.download():timeout(10000)
+  :on_reject(error_handler('pairs'))
   :on_resolve(function()
     pairs.setup({
       mappings = {
@@ -49,6 +61,10 @@ pairs.download():timeout(10000)
       },
     })
   end)
-  :on_reject(function(err)
-    vim.api.nvim_echo({{ vim.inspect(err), 'ErrorMsg' }}, true, {})
-  end)
+
+-- 配置 blink.cmp 插件
+-- cmp.download():timeout(10000)
+--   :on_reject(error_handler('cmp'))
+--   :on_resolve(function()
+--     cmp.setup()
+--   end)
