@@ -34,11 +34,11 @@
       "src": "https://github.com/tsubaki-kagura/mason.nvim.git"
     },
     "mini.files": {
-      "rev": "bf671396edd8b462c98044376582bb3a2ce79a80",
+      "rev": "052452ba73af2d4b20d43788ea7c30c99f74f9ad",
       "src": "https://github.com/nvim-mini/mini.files.git"
     },
     "mini.icons": {
-      "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
+      "rev": "a1cd71362cf7dbb60dd9cdcfbd3cda9665b2b4a4",
       "src": "https://github.com/nvim-mini/mini.icons.git"
     },
     "mini.move": {
@@ -46,7 +46,7 @@
       "src": "https://github.com/nvim-mini/mini.move.git"
     },
     "nvim-treesitter": {
-      "rev": "e5761b293d91875585ff3d96b60fb9d7d778d30a",
+      "rev": "8ba77e79d8d734ac2184bfee0aaff397d3eb7f49",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter.git"
     },
     "nvim-treesitter-context": {
