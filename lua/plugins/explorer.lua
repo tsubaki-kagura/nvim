@@ -49,6 +49,7 @@ files.setup({
     show_help = 'g?',
     synchronize = '=',
   },
+  options = { lsp_timeout = vim.o.updatetime },
   windows = {
     width_focus = 32,
     width_nofocus = 24,
