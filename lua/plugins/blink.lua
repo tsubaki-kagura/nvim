@@ -22,10 +22,10 @@ indent.setup({
 })
 
 -- 依赖下载失败的处理器
-local error_handler = function(name)
+local error_handler = function(component)
   return function(err)
     vim.api.nvim_echo({
-      { (' blink.%s '):format(name), 'DiagnosticVirtualTextError' },
+      { (' blink.%s '):format(component), 'DiagnosticVirtualTextError' },
       { (' %s'):format(vim.inspect(err)), 'ErrorMsg' },
     }, true, {})
   end
